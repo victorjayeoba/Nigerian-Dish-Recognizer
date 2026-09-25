@@ -1,0 +1,17 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+
+# Raw downloads and working files: rebuilt by kaggle/dataset/build_dataset.py
+data/
+
+# Editor / tooling
+.playwright-mcp/
+.vscode/
+.DS_Store

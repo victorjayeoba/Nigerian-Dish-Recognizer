@@ -1,0 +1,14 @@
+{
+  "model": "MobileNetV2",
+  "input_px": 224,
+  "parameters_millions": 2.27,
+  "val_accuracy_tta": 0.8949,
+  "test_accuracy_no_tta": 0.8949,
+  "test_accuracy": 0.8977,
+  "test_top3_accuracy": 0.9886,
+  "test_macro_precision": 0.9153,
+  "test_macro_recall": 0.8903,
+  "test_macro_f1": 0.9004,
+  "lowest_class_recall": 0.7727,
+  "ms_per_image": 5.7
+}

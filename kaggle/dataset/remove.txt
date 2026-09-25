@@ -1,0 +1,103 @@
+# Images removed after manual review of the suspect-label sheets (data/work/review/).
+# Rule: remove only clear problems (wrong dish, ingredients / cooking process, not food, people or scenes,
+# collages, product packaging, text-dominated). Correct-but-unusual photos of the dish are kept.
+
+# Okra soup (9 of 54 flagged)
+ee8b23fa56  # collage
+7d9fcf4851  # tomato fish stew, not okra
+bf53e5cb75  # tomato fish stew, not okra
+865c845bc8  # white/pepper soup, not okra
+b8475cad2a  # smooth red soup, not okra
+addebb2be6  # red broth with meat, not okra
+12480992ae  # steam, dish not visible
+561f2d4da2  # swallow only, soup barely visible
+8afa94ba4c  # pepper sauce, not okra
+
+# Ogbono soup (20 of 45)
+fa4ec4093d  # raw ingredients
+39e427cfc2  # ingredients collage
+5b8fa3c707  # raw ingredients
+951546cc97  # raw ingredients collage
+7368b0bcf1  # cooking process
+784174108c  # raw meat and stockfish
+93deb5e088  # raw ingredients
+cfd1f1bfcc  # video frame, ingredients
+8ea834c3ec  # people, eating challenge
+efa44ed344  # raw meat
+43023a40dc  # people, eating challenge
+0cb25aa590  # product packet
+9cda4008be  # cooking process
+c5fbe6ed91  # raw ingredients
+e2202b5a2f  # tins, not a dish
+85cd628cb7  # ground powder in bowls
+a1b52a4020  # cooking process
+76d6ab9086  # clear pepper soup, not ogbono
+e6bdb7f14c  # tomato beef stew, not ogbono
+1f262ab950  # tomato beef stew, not ogbono
+
+# Egusi soup (11 of 32)
+ca0395915f  # pale cabbage soup, not egusi
+e6d97b1270  # pepper/onion chicken stew, not egusi
+d7e99c2275  # tripe in yellow sauce, ambiguous
+7841559b34  # tomato stew
+a446ab35a3  # cooking process
+34697fccc6  # collage
+60b1c4379c  # collage of cooking steps
+91f5b6aba0  # product packaging
+1cc8ea6a64  # cooking process, hands
+d213e7517a  # person cooking
+c9523d3b63  # several dishes
+
+# Edikang Ikong (2 of 26)
+eb996ef056  # chicken in orange sauce, no vegetables
+0b83d480ac  # unclear close-up
+
+# Akara (16 of 24)
+968eef7c5b  # raw ground mixture
+f55382941a  # batter with raw egg
+095b33f519  # eggs in pot, not akara
+a0f4c465ec  # batter / omelette close-up
+9825fb42d2  # toast and salad
+c690ffc77f  # breakfast plate, egg and bread dominate
+a9fd522af7  # street vendor scene
+b17322ba15  # pap / custard only
+de0fe7631b  # street scene
+2eb3bb6243  # looks like puff puff
+2f050bdeed  # toasted sandwich
+d90d4154b1  # green pancake, not akara
+318d773db2  # looks like puff puff
+9c3ad765ff  # plain bread slices
+b52b478b0d  # toasted sandwich
+cd580b904b  # vegetable frittata
+
+# Ewedu soup (9 of 21)
+60a7d31add  # orange soup, no ewedu
+a3cec78ab0  # tomato stew only
+7acc856bd8  # tomato stew only
+65b7b11cf4  # orange soup, no ewedu
+7d66e9311d  # fish in orange sauce
+f151341062  # dark meat, no ewedu
+747e3f1e72  # collage
+933c5c981f  # dark stew, no ewedu
+2db372c925  # orange soup, no ewedu
+
+# Jollof rice (2 of 15)
+8490eb3dff  # people holding plates
+0c5ff98f48  # street cooking scene
+
+# Moi moi (11 of 16)
+1b7999e351  # beans, cooking process
+df547cf690  # tomato chicken stew
+ba18defa3c  # tomato chicken stew
+69a3ef0793  # fritters, looks like akara
+9efef6be9a  # rice dominates
+e34a30e26c  # jollof dominates
+3f18779095  # text collage
+c2eec9f79e  # framed video still
+67a4bc18a6  # unclear smooth surface
+b1cbeab945  # not moi moi
+3b9bfe5288  # foil-covered tins, dish not visible
+
+# Puff puff (2 of 6)
+a57ace069c  # text graphic
+e0830b7026  # person, collage

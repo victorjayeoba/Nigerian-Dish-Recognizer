@@ -1,0 +1,4 @@
+model,input_px,parameters_millions,val_accuracy_tta,test_accuracy_no_tta,test_accuracy,test_top3_accuracy,test_macro_precision,test_macro_recall,test_macro_f1,lowest_class_recall,ms_per_image
+MobileNetV2,224,2.27,0.8949,0.8949,0.8977,0.9886,0.9153,0.8903,0.9004,0.7727,5.7
+EfficientNetV2B0,224,5.93,0.9091,0.9034,0.892,0.9972,0.9084,0.8914,0.8958,0.6818,9.0
+EfficientNetV2B2,260,8.78,0.9176,0.9148,0.9205,1.0,0.9313,0.9155,0.9201,0.7273,13.3

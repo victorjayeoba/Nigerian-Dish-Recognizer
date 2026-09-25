@@ -1,0 +1,262 @@
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fonts/fraunces.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Familjen Grotesk";
+  src: url("/fonts/familjen-grotesk.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+/* Enamelware palette: deep green pot, cream enamel, pepper red, palm gold. */
+:root {
+  --pot: #10342c;
+  --pot-deep: #0a241e;
+  --enamel: #f7f1e3;
+  --pepper: #c8452c;
+  --palm: #e0a32e;
+  --ink: #16211c;
+  --quiet: rgba(247, 241, 227, 0.62);
+  --rule: rgba(247, 241, 227, 0.16);
+  --display: "Fraunces", Georgia, serif;
+  --text: "Familjen Grotesk", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--pot);
+  color: var(--enamel);
+  font-family: var(--text);
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 580px;
+  margin: 0 auto;
+  padding: 40px 22px 56px;
+}
+
+/* ---------- masthead ---------- */
+
+.masthead { margin-bottom: 26px; }
+
+.wordmark {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(2.1rem, 8vw, 3rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.tagline {
+  margin: 10px 0 0;
+  color: var(--quiet);
+  max-width: 42ch;
+}
+
+/* ---------- photo stage: an enamel plate with a painted rim ---------- */
+
+.stage { margin: 0 0 18px; }
+
+.stage-rim {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  padding: 7px;
+  background: var(--pot-deep);
+  box-shadow: inset 0 0 0 1.5px var(--palm), inset 0 0 0 9px var(--pot-deep), inset 0 0 0 10.5px var(--rule);
+  overflow: hidden;
+}
+
+.stage-rim img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+/* the gold rim belongs to a served plate: stay quiet until there is a photo */
+.stage-rim.is-empty {
+  box-shadow: inset 0 0 0 1.5px var(--rule);
+}
+
+.stage-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  margin: 0;
+  color: var(--quiet);
+  font-size: 0.95rem;
+}
+
+.stage-busy {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 10px 16px;
+  background: rgba(10, 36, 30, 0.88);
+  color: var(--enamel);
+  font-size: 0.92rem;
+}
+
+/* ---------- buttons ---------- */
+
+.actions { display: flex; gap: 10px; }
+
+.actions button {
+  flex: 1;
+  padding: 14px 16px;
+  font: inherit;
+  font-weight: 600;
+  border-radius: 10px;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+}
+
+.actions .primary { background: var(--pepper); color: var(--enamel); }
+.actions .secondary { background: transparent; color: var(--enamel); border-color: rgba(247, 241, 227, 0.55); }
+.actions button:hover:not(:disabled) { filter: brightness(1.08); }
+.actions button:disabled { opacity: 0.45; cursor: default; }
+
+:focus-visible { outline: 2.5px solid var(--palm); outline-offset: 3px; }
+
+/* ---------- result: reads like a line on a menu board ---------- */
+
+.result {
+  margin: 26px 0 0;
+  padding-top: 22px;
+  border-top: 1.5px solid var(--rule);
+  animation: settle 0.5s ease-out;
+}
+
+.result-lead { margin: 0; color: var(--quiet); font-size: 0.95rem; }
+.result-lead.unsure { color: var(--palm); }
+
+.result-dish {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(2rem, 7.5vw, 2.7rem);
+  line-height: 1.05;
+  margin: 4px 0 16px;
+  color: var(--enamel);
+}
+
+.meter {
+  height: 7px;
+  background: var(--rule);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.meter span {
+  display: block;
+  height: 100%;
+  background: var(--palm);
+  animation: fill 0.7s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.result-meta { margin: 9px 0 0; color: var(--quiet); font-size: 0.9rem; }
+
+.runners { list-style: none; margin: 16px 0 0; padding: 0; }
+
+.runners li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--rule);
+  color: var(--quiet);
+  font-size: 0.95rem;
+}
+
+.runner-value { font-variant-numeric: tabular-nums; }
+
+/* ---------- samples ---------- */
+
+.samples { margin-top: 34px; }
+
+.samples h2 {
+  font-family: var(--text);
+  font-size: 0.98rem;
+  font-weight: 600;
+  margin: 0 0 12px;
+  color: var(--quiet);
+}
+
+.samples-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+}
+
+.sample {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--quiet);
+  font: inherit;
+  font-size: 0.72rem;
+  cursor: pointer;
+  text-align: left;
+}
+
+.sample img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1.5px solid transparent;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.sample:hover:not(:disabled) img { border-color: var(--palm); }
+.sample:hover:not(:disabled) { color: var(--enamel); }
+.sample:disabled { opacity: 0.5; cursor: default; }
+
+/* ---------- footer ---------- */
+
+footer {
+  margin-top: 40px;
+  padding-top: 18px;
+  border-top: 1.5px solid var(--rule);
+  color: var(--quiet);
+  font-size: 0.88rem;
+}
+
+footer p { margin: 0 0 4px; }
+.credit { color: rgba(247, 241, 227, 0.4); }
+
+.error {
+  margin: 18px 0 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: rgba(200, 69, 44, 0.16);
+  border: 1px solid var(--pepper);
+  color: var(--enamel);
+}
+
+@keyframes fill { from { width: 0; } }
+@keyframes settle { from { opacity: 0; transform: translateY(6px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+@media (max-width: 460px) {
+  .samples-row { grid-template-columns: repeat(3, 1fr); }
+  .actions { flex-direction: column; }
+}

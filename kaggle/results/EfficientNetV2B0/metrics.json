@@ -1,0 +1,14 @@
+{
+  "model": "EfficientNetV2B0",
+  "input_px": 224,
+  "parameters_millions": 5.93,
+  "val_accuracy_tta": 0.9091,
+  "test_accuracy_no_tta": 0.9034,
+  "test_accuracy": 0.892,
+  "test_top3_accuracy": 0.9972,
+  "test_macro_precision": 0.9084,
+  "test_macro_recall": 0.8914,
+  "test_macro_f1": 0.8958,
+  "lowest_class_recall": 0.6818,
+  "ms_per_image": 9.0
+}

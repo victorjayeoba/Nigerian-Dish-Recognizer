@@ -1,0 +1,13 @@
+,precision,recall,f1-score,support
+Akara,1.0,0.727,0.842,22.0
+Edikang Ikong,0.923,0.857,0.889,14.0
+Egusi soup,0.938,0.909,0.923,66.0
+Ewedu soup,0.955,0.955,0.955,22.0
+Jollof rice,1.0,0.98,0.99,51.0
+Moi moi,0.964,1.0,0.982,27.0
+Ogbono soup,0.845,0.896,0.87,67.0
+Okra soup,0.9,0.915,0.908,59.0
+Puff puff,0.857,1.0,0.923,24.0
+accuracy,0.92,0.92,0.92,0.92
+macro avg,0.931,0.915,0.92,352.0
+weighted avg,0.924,0.92,0.92,352.0

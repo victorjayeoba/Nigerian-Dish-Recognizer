@@ -1,0 +1,22 @@
+{
+  "model": "EfficientNetV2B2",
+  "tensorflow": "2.20.0",
+  "keras": "3.13.2",
+  "input": "RGB 0-255, any size, batch dimension first",
+  "preprocessing": "PIL ImageOps.exif_transpose -> convert('RGB') -> thumbnail((512, 512))",
+  "tta": "average the predictions of the image and its horizontal mirror",
+  "output": "softmax probabilities in labels.json order",
+  "test_metrics": {
+    "input_px": 260.0,
+    "parameters_millions": 8.78,
+    "val_accuracy_tta": 0.9176,
+    "test_accuracy_no_tta": 0.9148,
+    "test_accuracy": 0.9205,
+    "test_top3_accuracy": 1.0,
+    "test_macro_precision": 0.9313,
+    "test_macro_recall": 0.9155,
+    "test_macro_f1": 0.9201,
+    "lowest_class_recall": 0.7273,
+    "ms_per_image": 13.3
+  }
+}
