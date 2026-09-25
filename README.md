@@ -16,6 +16,8 @@ Take or upload a photo of a Nigerian dish; the system names it and shows how con
 | **`frontend/`** | The website. One page, built with React. |
 | **`kaggle/`** | Everything behind the model: the training notebooks, the dataset, the results for the thesis, and the project documents. |
 
+The model (`backend/model/model.keras`, 101 MB) and the dataset (`kaggle/dataset/nigerian_dishes_curated.zip`, 134 MB) are stored with **Git LFS**. After cloning, run `git lfs install && git lfs pull` to download them; without it you get small placeholder files and the backend will not start.
+
 ---
 
 ## Running it
@@ -44,6 +46,7 @@ No internet connection is needed once both are running.
 
 **First-time setup** (only if the folders `.venv` or `frontend/node_modules` are missing):
 ```
+git lfs install && git lfs pull
 python -m venv .venv
 .venv\Scripts\python -m pip install -r backend/requirements.txt
 cd frontend
