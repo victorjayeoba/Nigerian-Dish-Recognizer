@@ -12,11 +12,11 @@ Take or upload a photo of a Nigerian dish; the system names it and shows how con
 
 | Folder | What it holds |
 |---|---|
-| **`backend/`** | The API, and the trained model in `backend/model/`. How it works: `backend/PLAN.md`. |
+| **`backend/`** | The API, and the model it serves (`backend/model/model.onnx`). How it works: `backend/PLAN.md`. |
 | **`frontend/`** | The website. One page, built with React. |
 | **`kaggle/`** | Everything behind the model: the training notebooks, the dataset, the results for the thesis, and the project documents. |
 
-The model (`backend/model/model.keras`, 101 MB) and the dataset (`kaggle/dataset/nigerian_dishes_curated.zip`, 134 MB) are stored with **Git LFS**. After cloning, run `git lfs install && git lfs pull` to download them; without it you get small placeholder files and the backend will not start.
+The original trained model (`kaggle/results/model/model.keras`, 101 MB) and the dataset (`kaggle/dataset/nigerian_dishes_curated.zip`, 134 MB) are stored with **Git LFS**. After cloning, run `git lfs install && git lfs pull` to download them. The server itself does not need either: it runs the 35 MB `backend/model/model.onnx`, which is a normal file in the repository.
 
 ---
 
@@ -83,8 +83,25 @@ npm install
 1. **Dataset:** 2,344 photos of 9 dishes from the Kaggle Nigeria Food AI Dataset, after removing duplicates and 82 wrongly labelled photos. Split 70% training, 15% validation, 15% test.
 2. **Model:** EfficientNetV2-B2, pre-trained on ImageNet, then fine-tuned on these photos (transfer learning). Trained on Kaggle's free GPU in about 21 minutes.
 3. **Prediction:** the photo is straightened, converted to RGB and shrunk, then the model reads it twice, normally and mirrored, and the two answers are averaged. It returns the 9 dishes sorted by probability.
+4. **Serving:** the trained model is converted to ONNX (`python -m backend.export_onnx`). It gives the same answers as the TensorFlow version, verified on all 352 test photos (324 correct either way), while using 149 MB of memory instead of 600 MB and answering in about 60 ms instead of a second.
 
 **To retrain:** upload `kaggle/dataset/nigerian_dishes_curated.zip` to Kaggle as a dataset, import `kaggle/notebooks/nigerian_food_training_v2.ipynb`, turn on the GPU, and Run All. Put the new `model.keras` and `labels.json` into `backend/model/`.
+
+---
+
+## Hosting
+
+The website goes on **Vercel** and the API on **Render**, both on free plans.
+
+**API (Render).** In Render: **New → Blueprint**, choose this repository. It reads `render.yaml` and sets everything up. Free instances sleep after 15 minutes of inactivity and take about a minute to wake, so **open the API once before a demo** to wake it.
+
+**Website (Vercel).** In Vercel: **New Project**, choose this repository, and set:
+- Root directory: `frontend`
+- Environment variable: `VITE_API_URL` = the Render address, for example `https://nigerian-dish-api.onrender.com`, with no trailing slash
+
+**After both are live**, set `ALLOWED_ORIGINS` in Render to the Vercel address so only that site can call the API.
+
+**For the defense, still run it locally.** Venue wifi fails, and the hosted API sleeps.
 
 ---
 

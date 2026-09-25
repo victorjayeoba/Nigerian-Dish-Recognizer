@@ -1,6 +1,6 @@
 # Backend plan
 
-FastAPI service that takes a photo and returns the Nigerian dish in it, using the trained model in `backend/model/`.
+FastAPI service that takes a photo and returns the Nigerian dish in it, using the model in `backend/model/model.onnx`.
 Rules come from [../kaggle/docs/BUILD.md](../kaggle/docs/BUILD.md): smallest thing that works, but never cut the photo preparation, the upload checks or the test.
 
 ---
@@ -25,6 +25,7 @@ Everything happens in memory. Nothing is saved to disk, and there is no database
 | File | Holds | Roughly |
 |---|---|---|
 | `model.py` | model loading, photo preparation, prediction | 50 lines |
+| `export_onnx.py` | one-off: turns the trained Keras model into the ONNX file the server runs | 60 lines |
 | `main.py` | the FastAPI app and its 3 endpoints | 60 lines |
 | `test_api.py` | the one test | 30 lines |
 | `requirements.txt` | 5 pinned dependencies | 5 lines |
@@ -136,7 +137,7 @@ After the test passes, run photos from the curated dataset through the API and c
 ```
 fastapi==0.115.*
 uvicorn[standard]==0.32.*
-tensorflow==2.21.0        # the model was saved on 2.20 (Kaggle) and loads on 2.21
+onnxruntime==1.30.0       # runs model.onnx; TensorFlow is not needed to serve
 pillow==12.*
 python-multipart==0.0.*   # required by FastAPI for file uploads
 ```

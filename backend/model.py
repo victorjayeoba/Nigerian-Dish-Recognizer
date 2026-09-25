@@ -1,8 +1,11 @@
 """Loads the trained model and turns an uploaded photo into dish probabilities.
 
-The photo is prepared exactly like the training images in data/build_dataset.py:
-EXIF rotation fixed -> RGB -> shrunk to at most 512 px. The model resizes to 260 px
-and normalises the pixels inside itself, so nothing else is done here.
+The model runs on ONNX Runtime, not TensorFlow: same network, same answers, a fraction of
+the memory (see backend/export_onnx.py, which produces model.onnx from model.keras).
+
+The photo is prepared exactly like the training images in kaggle/dataset/build_dataset.py:
+EXIF rotation fixed -> RGB -> shrunk to at most 512 px. Resizing to 260 px and normalising
+the pixels happen inside the model itself.
 """
 import json
 import os
@@ -19,17 +22,14 @@ THRESHOLD = 0.5         # below this the answer is reported as "not sure"
 
 def load():
     """Read the model and the dish names. Called once, at startup."""
-    if not (MODEL_DIR / "model.keras").exists():
-        raise FileNotFoundError(f"No model.keras in {MODEL_DIR}. Set MODEL_DIR to the folder holding it.")
-    import keras                                        # imported here: TensorFlow takes seconds to load
-    model = keras.models.load_model(MODEL_DIR / "model.keras")
+    onnx = MODEL_DIR / "model.onnx"
+    if not onnx.exists():
+        raise FileNotFoundError(f"No model.onnx in {MODEL_DIR}. Run: python -m backend.export_onnx")
+    import onnxruntime
+    session = onnxruntime.InferenceSession(str(onnx), providers=["CPUExecutionProvider"])
     labels = json.loads((MODEL_DIR / "labels.json").read_text())
     info = json.loads((MODEL_DIR / "model_info.json").read_text()) if (MODEL_DIR / "model_info.json").exists() else {}
-    # The model accepts any photo size, but a size it has not seen makes TensorFlow rebuild its graph,
-    # which costs seconds. Resizing here with the model's own layer keeps every request the same shape
-    # (and gives exactly the same pixels the model would have produced itself).
-    resize = next(l for l in model.layers if isinstance(l, keras.layers.Resizing))
-    return model, labels, info, resize
+    return session, labels, info
 
 
 def prepare(data: bytes) -> np.ndarray:
@@ -39,9 +39,10 @@ def prepare(data: bytes) -> np.ndarray:
     return np.asarray(img, dtype=np.float32)[None]
 
 
-def predict(model, labels, resize, array: np.ndarray):
+def predict(session, labels, array: np.ndarray):
     """All dishes with their probabilities, highest first. Averages the photo with its mirror image."""
-    array = np.asarray(resize(array))
-    probs = (model.predict(array, verbose=0) + model.predict(array[:, :, ::-1], verbose=0))[0] / 2
+    name = session.get_inputs()[0].name
+    both = np.concatenate([array, array[:, :, ::-1]])           # the photo and its mirror, in one run
+    probs = session.run(None, {name: both})[0].mean(axis=0)
     ranked = sorted(zip(labels, probs), key=lambda pair: pair[1], reverse=True)
     return [{"id": label["id"], "name": label["name"], "confidence": round(float(p), 3)} for label, p in ranked]

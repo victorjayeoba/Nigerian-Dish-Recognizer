@@ -1,0 +1,17 @@
+# Render blueprint for the API. In Render: New > Blueprint, point it at this repository.
+# The free plan gives 512 MB RAM; the service peaks around 150 MB.
+services:
+  - type: web
+    name: nigerian-dish-api
+    runtime: python
+    plan: free
+    region: frankfurt                 # closest of Render's regions to Nigeria
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.10"
+      - key: ALLOWED_ORIGINS
+        # after the website is live, set this to its address, e.g. https://nigerian-dish.vercel.app
+        value: "*"

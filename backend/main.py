@@ -3,9 +3,11 @@
     .venv\\Scripts\\python -m uvicorn backend.main:app --reload --port 8000
 """
 import logging
+import os
 import time
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
 
 from . import model as m
 
@@ -14,7 +16,16 @@ ALLOWED = {"image/jpeg", "image/png", "image/webp"}
 
 log = logging.getLogger("uvicorn.error")
 app = FastAPI(title="Nigerian Dish Recognizer")
-MODEL, LABELS, INFO, RESIZE = m.load()
+
+# In development the website is proxied through Vite, so no browser check applies. Once the
+# site is hosted somewhere else (Vercel), its address must be listed in ALLOWED_ORIGINS.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[o.strip() for o in os.environ.get("ALLOWED_ORIGINS", "*").split(",")],
+    allow_methods=["GET", "POST"],
+    allow_headers=["*"],
+)
+MODEL, LABELS, INFO = m.load()
 
 
 @app.get("/api/health")
@@ -41,7 +52,7 @@ async def predict(file: UploadFile = File(...)):
 
     start = time.perf_counter()
     try:
-        ranked = m.predict(MODEL, LABELS, RESIZE, array)
+        ranked = m.predict(MODEL, LABELS, array)
     except Exception:
         log.exception("prediction failed")
         raise HTTPException(500, "Could not process that image.")
