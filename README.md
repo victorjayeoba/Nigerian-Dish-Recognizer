@@ -62,7 +62,7 @@ npm install
 | `notebooks/` | `nigerian_food_training_v2.ipynb`, the notebook that trained the final model on Kaggle. `nigerian_food_training.ipynb` is the earlier version, kept for comparison. |
 | `dataset/` | `nigerian_dishes_curated.zip`, the 2,344 photos used for training, plus the scripts that built it, the list of photos removed in review (`remove.txt`), and `metadata.csv`. |
 | `results/` | Every chart and table for the thesis. |
-| `docs/` | `PRD.md`, what the project is and why, and `BUILD.md`, the build rules. |
+| `docs/` | `presentation-content.md` (everything for the defense slides), `PRD.md` (what the project is and why), `BUILD.md` (build rules), and Ruth's original proposal slides and voice note. |
 
 ### Thesis material (`kaggle/results/`)
 
