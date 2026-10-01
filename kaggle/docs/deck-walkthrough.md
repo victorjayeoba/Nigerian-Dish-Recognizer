@@ -282,3 +282,98 @@ Then stop talking. Silence after a presentation is normal and it is not your job
 | model comparison | `kaggle/results/model_comparison.csv` |
 | the mistakes | `kaggle/results/EfficientNetV2B2/wrong_predictions.png` |
 | the running system | the laptop, live |
+
+---
+
+# The background, explained properly
+
+Everything above is what to say. This part is what to understand, so the answers hold up when the panel pushes past the slide. Each section starts with the one-line answer and goes deeper.
+
+## What the model actually is
+
+**One line:** "I used EfficientNetV2-B2, a convolutional neural network architecture, with transfer learning: I started from weights pre-trained on ImageNet and fine-tuned the network on my Nigerian food dataset."
+
+**Architecture versus model.** EfficientNetV2-B2 is an *architecture*: a published design describing the layers and how they connect, from Google researchers in 2021. On its own it is an empty shell that knows nothing. What was downloaded is that architecture **plus its ImageNet weights**, the numbers it learned from 1.2 million photographs across 1,000 everyday categories. Architecture plus weights is what people call a pre-trained model. It had never seen Nigerian food; ImageNet contains no ogbono.
+
+**What a convolutional neural network does.** It is built for images. Rather than reading pixels one by one, it slides small filters across the picture looking for patterns. Early layers find edges, colour changes and texture. Later layers combine those into larger patterns: a grain of rice, a leafy fleck, the gloss of palm oil. The final layer turns all of that into a score for each of the nine dishes.
+
+**What "EfficientNet" means.** Its idea is balanced scaling: rather than only making a network deeper, it scales depth, width and input resolution together, which gives more accuracy for the same computation. The V2 version was also designed to train faster, which mattered on a free GPU. Each size has its own native input: 224 pixels for B0, 260 for B2, 300 for B3. That is why B2 runs at 260 in the comparison table — it is the size the model was designed and pre-trained for.
+
+**What transfer learning transfers.** The early layers' features, edges and textures and patterns, are not specific to dogs or cars, and are just as useful for egusi. What is specific is the final layer, which answered ImageNet's 1,000 categories. That layer was removed and replaced with a new one with nine outputs.
+
+**Why two stages.** The new layer starts with random values, so its first corrections are large and crude. With the whole network open, those corrections would damage the ImageNet features that are the reason for using it at all. Stage 1 freezes the network and lets the new layer settle. Stage 2 unlocks everything at a learning rate ten times smaller, so the features adapt rather than break.
+
+**A detail worth knowing:** batch-normalisation layers stayed frozen during fine-tuning. They carry statistics learned from 1.2 million images; recomputing them on 1,640 photographs would make them noisier, not better.
+
+**If asked "so you did not build the model":** "I did not design the architecture, and designing one takes a research team and far more data than exists for Nigerian food. Using a published architecture is standard practice; Ataguba's paper does the same with Inception-v3. What I built is the dataset, the training process, the evaluation and the system. The model that exists at the end is mine: its weights were trained on my data."
+
+**Why not train from scratch:** a network this size needs on the order of a million labelled images. There are 2,344. From scratch it would memorise the training set and fail on anything new.
+
+## Training, validation and test
+
+**The three sets.** Training (1,640) is what the model learns from. Validation (352) is never learned from, only scored on. Test (352) is sealed at the start and opened once at the end.
+
+**When each is used.** Validation is scored after *every* round of training, and that score decides when to stop and when to lower the learning rate. Across three models and about forty rounds each, it was looked at over a hundred times. It then chose between the three models. The test set influenced nothing: it was run once, on the chosen model, and nothing changed afterwards.
+
+**Why they must be separate.** Every time you look at a set and change something because of what you saw, you bend the model towards that set. By the end, validation's 91.8% is slightly flattering. Test's 92.1% is the honest estimate. That the two are close is itself good news: the model was not over-tuned to validation.
+
+**If asked about cross-validation:** "It would use the data more efficiently, training five times on different splits and averaging. I used a single fixed split because it is simpler to reproduce and I had three models to compare. Cross-validation would be a reasonable improvement."
+
+## The measurements
+
+**Precision** — when the system says "jollof", how often it is right.
+**Recall** — of all the jollof photographs, how many it found.
+**F1** — the two combined, leaning towards the worse of them. Formally 2 × (precision × recall) ÷ (precision + recall). For akara: precision 1.00, recall 0.727, F1 0.842.
+
+**Why F1 rather than a plain average.** A plain average of 1.00 and 0.727 is 0.86, gentler than the truth. Consider a model that answers "ogbono" to one photograph and stays silent otherwise: precision 1.00, recall near zero, plain average 0.5, which looks respectable. F1 would be near zero, which is correct.
+
+**Why the average across dishes.** F1 is computed per dish, then averaged, so every dish counts equally. Plain accuracy is dominated by the big dishes: ogbono and egusi have 445 and 442 photographs, edikang ikong has 90. A model could do well on the large dishes, fail the small ones, and still show high accuracy.
+
+**The margin.** 92.1% is 324 correct out of 352. On a test set that size the margin is about ±2.8 points, so a one-point difference between two models is not a real difference.
+
+## Reading the confusion matrix
+
+Rows are the true dish, columns are what the system answered, and the diagonal is correct.
+
+**Reading a row** shows what a dish was mistaken for. Akara: 16 correct, 1 moi moi, 1 okra, 4 puff puff, 22 in total, so recall is 16 ÷ 22 = 0.727.
+
+**Reading a column** shows what the system over-claimed. Ogbono: 60 correct, plus 2 edikang, 5 egusi, 1 ewedu and 3 okra. It answered ogbono 71 times and was right 60, so precision is 0.845, the lowest in the deck. Ogbono is where the model goes when a soup is unclear.
+
+**The shape matters.** Nearly everything sits on the diagonal and the strays cluster in two places. A model guessing badly would scatter numbers everywhere.
+
+## The dataset numbers, and how they fit together
+
+| Step | Count |
+|---|---|
+| Raw photographs, 14 dishes | 3,449 |
+| Five dishes set aside, each starting under 100 | −305 |
+| In the nine dishes kept | 3,144 |
+| Duplicates, cross-dish conflicts and unreadable files | −718 |
+| Removed after the label review (82 of 239 flagged) | −82 |
+| **Final** | **2,344** |
+
+**718 and 82 are different steps.** 718 is duplicate removal: the same picture repeated at different sizes, plus a few filed under two dishes or unreadable. 82 is the hand review: wrong labels.
+
+**What "wrongly labelled" covered**, from `kaggle/dataset/remove.txt`: 23 were a different food entirely, 16 were raw ingredients or cooking steps, 15 were not food at all (people, street scenes, video stills), 11 were ambiguous or dominated by another dish, 7 were collages or text graphics, 2 were product packaging.
+
+**Why the threshold looks inconsistent but is not.** The cut was applied to the *raw* counts, before cleaning. Five dishes started under 100: garri and groundnut 97, Ofe Owerri 58, nkwobi 52, banga 49, bitterleaf 49. Edikang ikong started at 107, above the line, and cleaning reduced it to 90.
+
+**Where +2.7 comes from.** The same quick procedure was run twice: image features from a fixed network, then a simple classifier checked by 5-fold cross-validation. On the 2,426 photographs before the label review, 81.3%. On the 2,344 after, 84.0%. Same features, same classifier, same procedure, so the gain belongs to the clean-up alone.
+
+**The challenge to expect:** "you removed hard photographs, so of course the score rose." The answer: 239 were flagged, 82 removed because they were genuinely not the dish, and **157 kept** because they were correct but difficult. Removing hard examples would make the test easier; removing wrong ones makes the measurement mean what it says.
+
+## The 1% statistic
+
+Food-101 (101 categories, 101,000 photographs, from ETH Zürich) and ISIA Food-500 (500 categories) are the datasets most food recognition work is built on. African dishes are about 1% and 4% of them, so the models in the literature have barely seen African food. **The gap is in the data, not the algorithms**, which is why this project spends its effort on the dataset rather than on inventing an architecture.
+
+**Before submission:** pin a citation to this figure. It is discussed in the African food recognition literature, including Ataguba 2024. If no source can be pointed to, soften the claim to "African dishes are a very small fraction of the standard food datasets" and cite what can be defended.
+
+## Comparing against the dataset author's model
+
+The author of the Kaggle dataset published his own training notebook, which reached about 81–83%. **It is not a like-for-like comparison and should not be presented as one.** He covered 14 dishes to this project's nine, which is a harder task. He reported a validation score where this project reports a held-out test score, which is stricter. And he did not remove duplicates before splitting, which makes this project's number harder to achieve rather than easier.
+
+Say it as a reference point, not a victory. The clean internal comparison is 81.3% → 84.0% from the label clean-up, where everything else was held fixed.
+
+## Serving: why the model was converted
+
+The trained model needs TensorFlow, about 600 MB of memory, more than a free hosting plan allows. The same network exported to ONNX gives identical answers on all 352 test photographs — 324 correct either way, matching to seven decimal places — while using 149 MB, answering in 61 milliseconds instead of about a second, and shrinking from 101 MB to 35 MB. The conversion script refuses to write the file if the outputs do not match, so this stays true after any retraining.
