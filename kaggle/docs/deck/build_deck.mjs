@@ -1,0 +1,646 @@
+/**
+ * Builds the defense slide deck.
+ *   node build_deck.mjs
+ *
+ * Follows the layout of the reference deck (16:9, Trebuchet MS, capitalised titles,
+ * figure captions, slide numbers) with this project's own colours and diagrams.
+ * Diagrams are real PowerPoint shapes, so they stay editable and never blur.
+ */
+import pptxgen from "pptxgenjs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(here, "../../..");
+const img = (p) => path.join(ROOT, p);
+const asset = (f) => path.join(here, "assets", f);
+
+// Nigerian enamelware: deep green, cream, pepper red, palm gold. Same palette as the web app.
+const POT = "10342C";
+const CREAM = "F7F1E3";
+const INK = "16211C";
+const PEPPER = "C8452C";
+const PALM = "E0A32E";
+const MUTED = "5C6B61";
+const RULE = "D8D2C2";
+
+const FONT = "Trebuchet MS";
+const W = 13.33;
+const H = 7.5;
+
+const pres = new pptxgen();
+pres.defineLayout({ name: "WIDE", width: W, height: H });
+pres.layout = "WIDE";
+pres.author = "Nigerian Meals Image Recognition System";
+pres.title = "Development of an Image Recognition System for Nigerian Meals";
+
+let count = 0;
+
+/** A content slide: cream ground, capitalised title, slide number. */
+function slide(title, { dark = false, notes = "" } = {}) {
+  const s = pres.addSlide();
+  s.background = { color: dark ? POT : CREAM };
+  if (title) {
+    s.addText(title.toUpperCase(), {
+      x: 0.6, y: 0.42, w: W - 1.2, h: 0.7, isTextBox: true, margin: 0,
+      fontFace: FONT, fontSize: 30, bold: true, color: dark ? CREAM : POT, charSpacing: 0.5,
+    });
+  }
+  count += 1;
+  s.addText(String(count), {
+    x: W - 0.95, y: H - 0.55, w: 0.5, h: 0.3, isTextBox: true, margin: 0,
+    fontFace: FONT, fontSize: 11, color: dark ? "8FA396" : MUTED, align: "right",
+  });
+  if (notes) s.addNotes(notes);
+  return s;
+}
+
+/** Small bold label that sits above a diagram or figure, as in the reference deck. */
+function label(s, text, { x = 0.6, y = 1.25, w = 6 } = {}) {
+  s.addText(text.toUpperCase(), {
+    x, y, w, h: 0.3, isTextBox: true, margin: 0,
+    fontFace: FONT, fontSize: 14, bold: true, color: PEPPER, charSpacing: 0.4,
+  });
+}
+
+/** "Figure 3: ..." caption. */
+function caption(s, n, text, { x = 0.6, y = H - 0.95, w = W - 1.6 } = {}) {
+  s.addText(
+    [{ text: `Figure ${n}: `, options: { bold: true } }, { text }],
+    { x, y, w, h: 0.35, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 13, color: MUTED }
+  );
+}
+
+function body(s, lines, opts = {}) {
+  const items = lines.map((t, i) => ({
+    text: t,
+    options: { bullet: { code: "2022" }, breakLine: i < lines.length - 1, paraSpaceAfter: 10 },
+  }));
+  s.addText(items, {
+    x: 0.8, y: 1.6, w: W - 2.2, h: 4.6, isTextBox: true,
+    fontFace: FONT, fontSize: 18, color: INK, lineSpacingMultiple: 1.15, ...opts,
+  });
+}
+
+/** A rounded box in a diagram. */
+function box(s, { x, y, w, h, text, fill = "FFFFFF", color = INK, line = RULE, size = 12, bold = false }) {
+  s.addShape(pres.ShapeType.roundRect, {
+    x, y, w, h, rectRadius: 0.08, fill: { color: fill }, line: { color: line, width: 1 },
+  });
+  s.addText(text, {
+    x, y, w, h, isTextBox: true, margin: 0.06,
+    fontFace: FONT, fontSize: size, bold, color, align: "center", valign: "middle",
+  });
+}
+
+/** An arrow between two points. */
+function arrow(s, x, y, w, h = 0) {
+  s.addShape(pres.ShapeType.line, {
+    x, y, w, h, line: { color: MUTED, width: 1.75, endArrowType: "triangle" },
+  });
+}
+
+/** A large number with a caption under it. */
+function stat(s, { x, y, w, value, caption: cap, color = PEPPER }) {
+  s.addText(value, {
+    x, y, w, h: 1.1, isTextBox: true, margin: 0,
+    fontFace: FONT, fontSize: 54, bold: true, color, align: "center",
+  });
+  s.addText(cap, {
+    x, y: y + 1.05, w, h: 0.8, isTextBox: true, margin: 0,
+    fontFace: FONT, fontSize: 14, color: MUTED, align: "center",
+  });
+}
+
+const tableStyle = {
+  fontFace: FONT, fontSize: 14, color: INK, border: { type: "solid", pt: 0.5, color: RULE },
+  align: "left", valign: "middle",
+};
+const head = (cells) => cells.map((text) => ({
+  text, options: { bold: true, color: CREAM, fill: { color: POT }, fontSize: 13 },
+}));
+
+/* ------------------------------------------------------------------ 1. title */
+{
+  const s = pres.addSlide();
+  s.background = { color: POT };
+  s.addImage({ path: asset("title-jollof.jpg"), x: 7.33, y: 0, w: 6.0, h: H, sizing: { type: "cover", w: 6.0, h: H } });
+  s.addText("Development of an Image Recognition System for Nigerian Meals", {
+    x: 0.8, y: 1.5, w: 6.0, h: 2.6, isTextBox: true, margin: 0,
+    fontFace: FONT, fontSize: 32, bold: true, color: CREAM, lineSpacingMultiple: 1.1,
+  });
+  s.addText("B.Sc. Computer Science · Final-year project defense", {
+    x: 0.8, y: 4.2, w: 6.0, h: 0.4, isTextBox: true, margin: 0,
+    fontFace: FONT, fontSize: 15, color: PALM,
+  });
+  s.addText("ENE-OKON, Ruth Effiom", {
+    x: 0.8, y: 5.0, w: 6.0, h: 0.5, isTextBox: true, margin: 0,
+    fontFace: FONT, fontSize: 22, bold: true, color: CREAM,
+  });
+  s.addText("CSC/2018/077", {
+    x: 0.8, y: 5.52, w: 6.0, h: 0.4, isTextBox: true, margin: 0,
+    fontFace: FONT, fontSize: 16, color: PALM,
+  });
+  s.addText("Supervised by Dr. A. R. Lawal", {
+    x: 0.8, y: 6.1, w: 6.0, h: 0.4, isTextBox: true, margin: 0,
+    fontFace: FONT, fontSize: 16, color: CREAM,
+  });
+  count += 1;
+}
+
+/* ------------------------------------------------------------------ 2. outline */
+{
+  const s = slide("Presentation outline");
+  const left = ["Introduction", "Statement of problem", "Scope of the project", "Aim and objectives", "Related works", "Methodology"];
+  const right = ["The dataset", "System design", "Implementation", "Results and evaluation", "Limitations and conclusion", "References"];
+  [left, right].forEach((col, c) => {
+    col.forEach((text, i) => {
+      const x = 1.1 + c * 5.9;
+      const y = 1.75 + i * 0.78;
+      s.addShape(pres.ShapeType.ellipse, { x, y, w: 0.42, h: 0.42, fill: { color: c ? PALM : PEPPER } });
+      s.addText(String(c * 6 + i + 1), {
+        x, y, w: 0.42, h: 0.42, isTextBox: true, margin: 0,
+        fontFace: FONT, fontSize: 13, bold: true, color: "FFFFFF", align: "center", valign: "middle",
+      });
+      s.addText(text, {
+        x: x + 0.62, y, w: 4.6, h: 0.42, isTextBox: true, margin: 0,
+        fontFace: FONT, fontSize: 17, color: INK, valign: "middle",
+      });
+    });
+  });
+}
+
+/* ------------------------------------------------------------------ 3. introduction */
+{
+  const s = slide("Introduction", { notes: "Nigerian cuisine is wide and regional; recognition systems are not built for it." });
+  s.addText([
+    { text: "Nigerian cuisine is wide and regional, and the same dish is cooked differently from one household to the next.", options: { breakLine: true, paraSpaceAfter: 14 } },
+    { text: "Food recognition systems already help people identify meals, track what they eat and build food records.", options: { breakLine: true, paraSpaceAfter: 14 } },
+    { text: "Those systems are trained on Western food. Shown a bowl of ogbono, they answer with something European or refuse.", options: { breakLine: true, paraSpaceAfter: 14 } },
+    { text: "Recognising and recording Nigerian dishes supports dietary work, research datasets and the record of the cuisine itself." },
+  ], { x: 0.8, y: 1.6, w: 7.0, h: 4.6, isTextBox: true, fontFace: FONT, fontSize: 17, color: INK, lineSpacingMultiple: 1.2 });
+  s.addImage({ path: img("frontend/public/samples/egusi_soup.jpg"), x: 8.3, y: 1.6, w: 4.3, h: 3.2, sizing: { type: "cover", w: 4.3, h: 3.2 }, rounding: false });
+  s.addText("Egusi soup, one of the nine dishes the system recognises", {
+    x: 8.3, y: 4.9, w: 4.3, h: 0.5, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 12, color: MUTED,
+  });
+  const close = [["9", "dishes recognised"], ["2,344", "photographs trained on"], ["92.1%", "named correctly"]];
+  close.forEach(([v, c], i) => {
+    const x = 0.8 + i * 2.5;
+    s.addText(v, { x: x + 0.1, y: 5.75, w: 2.3, h: 0.6, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 30, bold: true, color: PEPPER });
+    s.addText(c, { x: x + 0.1, y: 6.35, w: 2.3, h: 0.4, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 13, color: MUTED });
+  });
+}
+
+/* ------------------------------------------------------------------ 4. problem */
+{
+  const s = slide("Statement of problem");
+  s.addText([
+    { text: "Existing food recognition systems are built on datasets of Western dishes.", options: { bullet: { code: "2022" }, breakLine: true, paraSpaceAfter: 12 } },
+    { text: "African dishes make up roughly 1% of Food-101 and 4% of ISIA Food-500, the datasets most of this work relies on.", options: { bullet: { code: "2022" }, breakLine: true, paraSpaceAfter: 12 } },
+    { text: "There is no ready system that names a Nigerian dish from a photograph, so dishes go undocumented.", options: { bullet: { code: "2022" }, breakLine: true, paraSpaceAfter: 12 } },
+    { text: "Dishes that look alike, such as ogbono, okra and egusi, make the task harder than general food recognition.", options: { bullet: { code: "2022" } } },
+  ], { x: 0.8, y: 1.6, w: 7.3, h: 3.6, isTextBox: true, fontFace: FONT, fontSize: 17, color: INK, lineSpacingMultiple: 1.2 });
+  s.addShape(pres.ShapeType.roundRect, { x: 8.7, y: 1.7, w: 3.9, h: 4.3, rectRadius: 0.1, fill: { color: POT } });
+  s.addText("1%", { x: 8.7, y: 2.5, w: 3.9, h: 1.3, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 64, bold: true, color: PALM, align: "center" });
+  s.addText("of Food-101, the standard food dataset, is African food", {
+    x: 9.0, y: 3.8, w: 3.3, h: 1.0, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 15, color: CREAM, align: "center",
+  });
+  s.addText("About 4% of ISIA Food-500, the other standard dataset, is African food.", {
+    x: 9.0, y: 4.9, w: 3.3, h: 0.9, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 13, color: PALM, align: "center",
+  });
+}
+
+/* ------------------------------------------------------------------ 5. scope */
+{
+  const s = slide("Scope of the project");
+  s.addText("The system recognises nine Nigerian dishes from a photograph, through a web application that works on a phone browser.", {
+    x: 0.7, y: 1.3, w: 11.7, h: 0.6, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 17, color: INK,
+  });
+  const dishes = [
+    ["jollof_rice", "Jollof rice", "339"],
+    ["egusi_soup", "Egusi soup", "442"],
+    ["okra_soup", "Okra soup", "393"],
+    ["edikang_ikong", "Edikang Ikong", "90"],
+    ["akara", "Akara", "147"],
+    ["moi_moi", "Moi moi", "180"],
+  ];
+  dishes.forEach(([file, name, n], i) => {
+    const x = 0.7 + (i % 3) * 4.1;
+    const y = 2.05 + Math.floor(i / 3) * 2.3;
+    s.addImage({ path: asset(`tile-${file}.jpg`), x, y, w: 3.7, h: 1.6, sizing: { type: "cover", w: 3.7, h: 1.6 } });
+    s.addText(`${name} · ${n} photographs`, {
+      x, y: y + 1.63, w: 3.7, h: 0.32, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 13, color: MUTED,
+    });
+  });
+  s.addText("Also recognised: ogbono soup (445 photographs), ewedu soup (147) and puff puff (161).", {
+    x: 0.7, y: 6.75, w: 11.9, h: 0.35, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 14, color: INK,
+  });
+}
+
+/* ------------------------------------------------------------------ 6. aim and objectives */
+{
+  const s = slide("Aim and objectives");
+  s.addText("Aim", { x: 0.8, y: 1.45, w: 4, h: 0.4, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 16, bold: true, color: PEPPER });
+  s.addText("To build a system that recognises Nigerian dishes from photographs through a web application.", {
+    x: 0.8, y: 1.85, w: 11.5, h: 0.6, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 19, color: INK,
+  });
+  const objectives = [
+    "Assemble and clean a labelled dataset of Nigerian dish photographs, and design the system.",
+    "Train a machine learning model that recognises those dishes.",
+    "Build a web application and connect it to the model.",
+    "Measure performance using accuracy, precision, recall, F1-score and a confusion matrix.",
+  ];
+  s.addText("Objectives", { x: 0.8, y: 2.8, w: 4, h: 0.4, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 16, bold: true, color: PEPPER });
+  objectives.forEach((text, i) => {
+    const y = 3.3 + i * 0.95;
+    s.addShape(pres.ShapeType.ellipse, { x: 0.85, y, w: 0.5, h: 0.5, fill: { color: POT } });
+    s.addText(["i", "ii", "iii", "iv"][i], {
+      x: 0.85, y, w: 0.5, h: 0.5, isTextBox: true, margin: 0,
+      fontFace: FONT, fontSize: 13, bold: true, color: CREAM, align: "center", valign: "middle",
+    });
+    s.addText(text, { x: 1.6, y, w: 10.8, h: 0.5, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 17, color: INK, valign: "middle" });
+  });
+}
+
+/* ------------------------------------------------------------------ 7-8. related works */
+{
+  const s = slide("Related works (1 of 2)");
+  const rows = [
+    head(["Study", "What was done", "What was missing"]),
+    ["Nandy et al. (2024)", "Compared supervised learning models for food recognition, with careful feature extraction and preprocessing.", "Trained on general food, not Nigerian dishes."],
+    ["GaneshGaurava et al. (2021)", "CNN and SVM behind a mobile app that recognises food and estimates calories.", "Dish list does not cover Nigerian meals."],
+    ["Ajala et al. (2020)", "Nigerian indigenous food recognition using CNNs on a curated dataset.", "Small dataset; no application for people to use."],
+  ];
+  s.addTable(rows, { x: 0.7, y: 1.5, w: W - 1.4, colW: [2.8, 5.2, 3.93], rowH: [0.45, 1.35, 1.35, 1.35], ...tableStyle });
+  s.addText("Each of these studies trains a model and stops there. None of them publishes a cleaned Nigerian dataset, and none leaves behind something a person can use.", {
+    x: 0.7, y: 6.1, w: W - 1.4, h: 0.6, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 15, color: INK,
+  });
+}
+{
+  const s = slide("Related works (2 of 2)");
+  const rows = [
+    head(["Study", "What was done", "What was missing"]),
+    ["Madhura et al. (2022)", "Compared models and preprocessing methods, concluding that dataset diversity drives accuracy.", "Dataset quality discussed, not addressed."],
+    [{ text: "Ataguba et al. (2024)", options: { hyperlink: { url: "https://onlinelibrary.wiley.com/doi/full/10.1155/2024/4443316", tooltip: "Open the paper" }, color: "1F5E4C", underline: true } }, "Deep learning for African food; Inception-v3 reached 94.5% accuracy, 87% precision on Nigerian jollof.", "Pan-African dish list; no deployed system."],
+  ];
+  s.addTable(rows, { x: 0.7, y: 1.5, w: W - 1.4, colW: [2.8, 5.2, 3.93], rowH: [0.45, 1.3, 1.3], ...tableStyle });
+  s.addShape(pres.ShapeType.roundRect, { x: 0.7, y: 5.2, w: W - 1.4, h: 1.2, rectRadius: 0.1, fill: { color: "EFE8D8" }, line: { color: RULE, width: 1 } });
+  s.addText("Common gap: the published work either skips Nigerian dishes or stops at the model. This project cleans a Nigerian dataset, compares models on it, and ships a working application.", {
+    x: 1.0, y: 5.35, w: W - 2.0, h: 0.9, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 16, color: INK, valign: "middle",
+  });
+}
+
+/* ------------------------------------------------------------------ 9. methodology pipeline */
+{
+  const s = slide("Methodology");
+  label(s, "From raw photographs to a trained model");
+  const steps = [
+    ["3,464 raw\nphotographs", "14 dishes, scraped"],
+    ["Clean", "rotation, colour, size"],
+    ["Remove\nduplicates", "perceptual hashing"],
+    ["Check\nlabels", "cross-validated"],
+    ["Review\nby hand", "82 removed"],
+    ["2,344\nphotographs", "9 dishes"],
+  ];
+  steps.forEach(([title, sub], i) => {
+    const x = 0.7 + i * 2.0;
+    const last = i === steps.length - 1;
+    box(s, { x, y: 1.9, w: 1.72, h: 1.1, text: title, fill: last ? POT : "FFFFFF", color: last ? CREAM : INK, size: 12, bold: true });
+    s.addText(sub, { x, y: 3.05, w: 1.72, h: 0.5, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 10, color: MUTED, align: "center" });
+    if (i < steps.length - 1) arrow(s, x + 1.75, 2.45, 0.2);
+  });
+  s.addText([
+    { text: "Training: ", options: { bold: true } },
+    { text: "the dataset is split 70% training, 15% validation, 15% test. Three pre-trained networks (MobileNetV2, EfficientNetV2-B0, EfficientNetV2-B2) are fine-tuned on the training photographs; the validation set decides which one wins; the test set is used once, at the end, for the numbers reported here." },
+  ], { x: 0.7, y: 3.85, w: W - 1.4, h: 1.1, isTextBox: true, fontFace: FONT, fontSize: 16, color: INK, lineSpacingMultiple: 1.15 });
+  s.addText([
+    { text: "Evaluation: ", options: { bold: true } },
+    { text: "accuracy, precision, recall, F1-score, top-3 accuracy and a confusion matrix, plus Grad-CAM heatmaps showing which part of a photograph the model used." },
+  ], { x: 0.7, y: 5.0, w: W - 1.4, h: 1.0, isTextBox: true, fontFace: FONT, fontSize: 16, color: INK, lineSpacingMultiple: 1.15 });
+  caption(s, 1, "Dataset preparation pipeline", { y: 3.55 });
+}
+
+/* ------------------------------------------------------------------ 10. the dataset problem */
+{
+  const s = slide("The dataset, and what was wrong with it", { notes: "This is the methodological contribution: the raw dataset was not usable as downloaded." });
+  s.addText("The public dataset could not be used as downloaded. Three problems were found and fixed before any training.", {
+    x: 0.8, y: 1.3, w: 11.7, h: 0.5, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 17, color: INK,
+  });
+  stat(s, { x: 0.8, y: 2.1, w: 3.6, value: "718", caption: "duplicate photographs removed, about 21% of the dataset" });
+  stat(s, { x: 4.9, y: 2.1, w: 3.6, value: "82", caption: "wrongly labelled photographs removed after review by hand", color: POT });
+  stat(s, { x: 9.0, y: 2.1, w: 3.6, value: "+2.7", caption: "points of accuracy gained from the label clean-up alone", color: PALM });
+  s.addText([
+    { text: "Why duplicates matter: ", options: { bold: true } },
+    { text: "scraped collections repeat the same picture. If one copy lands in training and another in the test set, the model is tested on something it has already learned, and the reported accuracy is higher than the truth. Duplicates were removed before splitting.", },
+  ], { x: 0.8, y: 4.4, w: 11.7, h: 0.9, isTextBox: true, fontFace: FONT, fontSize: 16, color: INK, lineSpacingMultiple: 1.15 });
+  s.addText([
+    { text: "Finding wrong labels: ", options: { bold: true } },
+    { text: "a cross-validated check flagged 239 photographs whose appearance disagreed with their label. Each was examined by hand; 82 were raw ingredients, cooking steps, packaging, people, collages or simply the wrong dish.", },
+  ], { x: 0.8, y: 5.4, w: 11.7, h: 0.9, isTextBox: true, fontFace: FONT, fontSize: 16, color: INK, lineSpacingMultiple: 1.15 });
+}
+
+/* ------------------------------------------------------------------ 11. dataset table */
+{
+  const s = slide("The dataset");
+  label(s, "Final dataset, after cleaning");
+  const rows = [
+    head(["Dish", "Training", "Validation", "Test", "Total"]),
+    ...[["Ogbono soup", 311, 67, 67, 445], ["Egusi soup", 309, 67, 66, 442], ["Okra soup", 275, 59, 59, 393],
+        ["Jollof rice", 237, 51, 51, 339], ["Moi moi", 126, 27, 27, 180], ["Puff puff", 113, 24, 24, 161],
+        ["Akara", 103, 22, 22, 147], ["Ewedu soup", 103, 22, 22, 147], ["Edikang Ikong", 63, 13, 14, 90]]
+      .map((r) => r.map((c) => String(c))),
+    [{ text: "Total", options: { bold: true } }, ...["1,640", "352", "352", "2,344"].map((t) => ({ text: t, options: { bold: true } }))],
+  ];
+  s.addTable(rows, { x: 0.7, y: 1.65, w: 7.6, colW: [2.6, 1.3, 1.4, 1.1, 1.2], rowH: 0.4, ...tableStyle });
+  s.addShape(pres.ShapeType.roundRect, { x: 8.6, y: 1.65, w: 4.0, h: 2.3, rectRadius: 0.1, fill: { color: "EFE8D8" }, line: { color: RULE, width: 1 } });
+  s.addText([
+    { text: "A second dataset was checked and rejected.", options: { bold: true, breakLine: true, paraSpaceAfter: 8 } },
+    { text: "A ", options: {} },
+    { text: "published collection", options: { hyperlink: { url: "https://doi.org/10.17632/2vktdxfxv7.2", tooltip: "Mendeley Data, DOI 10.17632/2vktdxfxv7.2" }, color: PEPPER, underline: true } },
+    { text: " appeared to add 1,546 photographs. On inspection, 97.5% of its files were identical to files already in the first dataset: it is largely a re-upload." },
+  ], { x: 8.85, y: 1.85, w: 3.5, h: 2.0, isTextBox: true, fontFace: FONT, fontSize: 14, color: INK, lineSpacingMultiple: 1.15 });
+  s.addText([
+    { text: "Source: ", options: { bold: true } },
+    { text: "Nigeria Food AI Dataset (Kaggle)", options: { hyperlink: { url: "https://www.kaggle.com/datasets/elinteerie/nigeria-food-ai-dataset", tooltip: "Open the dataset on Kaggle" }, color: PEPPER, underline: true } },
+    { text: ". Five further dishes were dropped because fewer than 100 usable photographs remained, too few to learn from." },
+  ], { x: 8.6, y: 4.2, w: 4.0, h: 1.6, isTextBox: true, fontFace: FONT, fontSize: 14, color: MUTED, lineSpacingMultiple: 1.15 });
+  caption(s, 2, "Photograph counts per dish and per split");
+}
+
+/* ------------------------------------------------------------------ 12. training */
+{
+  const s = slide("Methodology (cont'd)");
+  label(s, "Training in two stages");
+  box(s, { x: 0.7, y: 1.9, w: 3.3, h: 1.5, text: "EfficientNetV2-B2\npre-trained on ImageNet\n(1.2 million images)", fill: "FFFFFF", size: 13 });
+  arrow(s, 4.1, 2.6, 0.45);
+  box(s, { x: 4.7, y: 1.9, w: 3.6, h: 1.5, text: "Stage 1\nThe network is frozen;\nonly the new final layer learns\nthe nine dishes", fill: "FFFFFF", size: 13 });
+  arrow(s, 8.4, 2.6, 0.45);
+  box(s, { x: 9.0, y: 1.9, w: 3.6, h: 1.5, text: "Stage 2\nThe whole network is unlocked\nand fine-tuned gently on\nNigerian dishes", fill: POT, color: CREAM, size: 13 });
+  const settings = [
+    ["Optimiser", "Adam, learning rate 0.001 then 0.0001"],
+    ["Loss", "Categorical cross-entropy with label smoothing"],
+    ["Augmentation", "Random flip, rotation, zoom, brightness and contrast"],
+    ["Guards", "Dropout, class weights, early stopping on the validation set"],
+    ["Answering", "Each photograph is read twice, normally and mirrored, then averaged"],
+    ["Hardware", "Free Kaggle GPU; three models trained in 21 minutes"],
+  ];
+  settings.forEach(([k, v], i) => {
+    const y = 3.85 + i * 0.45;
+    s.addText(k, { x: 0.8, y, w: 2.4, h: 0.4, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 15, bold: true, color: PEPPER, valign: "middle" });
+    s.addText(v, { x: 3.3, y, w: 9.2, h: 0.4, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 15, color: INK, valign: "middle" });
+  });
+  caption(s, 3, "Transfer learning in two stages", { y: 3.45 });
+}
+
+/* ------------------------------------------------------------------ 13. system design */
+{
+  const s = slide("System design");
+  label(s, "How a photograph becomes an answer");
+  const steps = [
+    ["Browser", "photograph taken\nor uploaded"],
+    ["Checks", "type, size,\nreadable"],
+    ["Preparation", "straighten, colour,\nshrink"],
+    ["Model", "photograph and\nits mirror"],
+    ["Answer", "dish, confidence,\ntop three"],
+  ];
+  steps.forEach(([title, sub], i) => {
+    const x = 0.7 + i * 2.45;
+    box(s, { x, y: 1.95, w: 2.15, h: 0.95, text: title, fill: i === 3 ? POT : "FFFFFF", color: i === 3 ? CREAM : INK, size: 14, bold: true });
+    s.addText(sub, { x, y: 2.95, w: 2.15, h: 0.55, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 11, color: MUTED, align: "center" });
+    if (i < steps.length - 1) arrow(s, x + 2.18, 2.42, 0.22);
+  });
+  const parts = [
+    head(["Part", "Built with", "Responsibility"]),
+    ["Website", "React", "Takes or uploads a photograph; shows the dish, the confidence and the next two guesses"],
+    ["Application programming interface", "FastAPI (Python)", "Checks the upload, prepares the photograph, runs the model, returns the answer"],
+    ["Model", "EfficientNetV2-B2 via ONNX Runtime", "Turns a photograph into nine probabilities"],
+  ];
+  s.addTable(parts, { x: 0.7, y: 4.1, w: W - 1.4, colW: [3.0, 3.2, 5.73], rowH: [0.4, 0.7, 0.7, 0.55], ...tableStyle, fontSize: 13 });
+  caption(s, 4, "System architecture", { y: 3.52 });
+}
+
+/* ------------------------------------------------------------------ 14. implementation */
+{
+  const s = slide("System implementation");
+  label(s, "The web application");
+  s.addImage({ path: asset("app-desktop.png"), x: 0.7, y: 1.55, w: 4.3, h: 4.9, sizing: { type: "contain", w: 4.3, h: 4.9 } });
+  s.addImage({ path: asset("app-phone.png"), x: 5.4, y: 1.55, w: 2.6, h: 4.9, sizing: { type: "contain", w: 2.6, h: 4.9 } });
+  s.addText([
+    { text: "What a person does", options: { bold: true, breakLine: true, paraSpaceAfter: 10 } },
+    { text: "Take a photograph with the phone camera, or upload one. Six sample dishes are built in for demonstrating indoors.", options: { breakLine: true, paraSpaceAfter: 10 } },
+    { text: "What comes back", options: { bold: true, breakLine: true, paraSpaceAfter: 10 } },
+    { text: "The dish name, how confident the system is, and the next two most likely dishes. Below 50% confidence it says so rather than guessing aloud.", options: { breakLine: true, paraSpaceAfter: 10 } },
+    { text: "Where it runs", options: { bold: true, breakLine: true, paraSpaceAfter: 10 } },
+    { text: "Any phone or laptop browser. The answer takes under a second." },
+  ], { x: 8.5, y: 1.6, w: 4.1, h: 4.7, isTextBox: true, fontFace: FONT, fontSize: 14, color: INK, lineSpacingMultiple: 1.15 });
+  caption(s, 5, "The web application on a laptop and on a phone", { w: 8, y: H - 0.75 });
+}
+
+/* ------------------------------------------------------------------ 15. results headline */
+{
+  const s = slide("Results and evaluation", { dark: true });
+  s.addText("Measured on 352 photographs the model had never seen", {
+    x: 0.8, y: 1.35, w: 11.7, h: 0.5, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 17, color: CREAM,
+  });
+  s.addText("92.1%", { x: 0.8, y: 2.1, w: 6.0, h: 2.2, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 110, bold: true, color: PALM });
+  s.addText("of photographs are named correctly", {
+    x: 0.9, y: 4.25, w: 6.0, h: 0.5, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 19, color: CREAM,
+  });
+  const marks = [["100%", "the correct dish is among the top three answers"], ["0.92", "F1-score averaged across the nine dishes"], ["0.93", "precision averaged across the nine dishes"]];
+  marks.forEach(([v, c], i) => {
+    const y = 2.15 + i * 1.05;
+    s.addText(v, { x: 7.6, y, w: 1.8, h: 0.7, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 32, bold: true, color: CREAM });
+    s.addText(c, { x: 9.5, y: y + 0.05, w: 3.2, h: 0.85, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 14, color: "CFDCD3" });
+  });
+  s.addShape(pres.ShapeType.line, { x: 0.8, y: 5.5, w: 11.7, h: 0, line: { color: "2A4D43", width: 1 } });
+  const bench = [["81-83%", "the dataset author's own model"], ["87.1%", "this project before the dataset was cleaned"], ["92.1%", "this project, final"]];
+  bench.forEach(([v, c], i) => {
+    const x = 0.8 + i * 4.0;
+    s.addText(v, { x, y: 5.75, w: 3.6, h: 0.6, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 26, bold: true, color: i === 2 ? PALM : CREAM });
+    s.addText(c, { x, y: 6.35, w: 3.6, h: 0.5, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 13, color: "CFDCD3" });
+  });
+}
+
+/* ------------------------------------------------------------------ 16. model comparison */
+{
+  const s = slide("Results and evaluation (cont'd)");
+  label(s, "Three models compared on the same data");
+  const rows = [
+    head(["", "MobileNetV2", "EfficientNetV2-B0", "EfficientNetV2-B2"]),
+    ["Input size", "224 px", "224 px", "260 px"],
+    ["Parameters", "2.27 million", "5.93 million", "8.78 million"],
+    ["Validation accuracy", "89.5%", "90.9%", "91.8%"],
+    ["Test accuracy", "89.8%", "89.2%", "92.1%"],
+    ["Correct dish in top three", "98.9%", "99.7%", "100%"],
+    ["F1-score (average)", "0.900", "0.896", "0.920"],
+    ["Time per photograph", "5.7 ms", "9.0 ms", "13.3 ms"],
+  ];
+  s.addTable(rows, { x: 0.7, y: 1.65, w: W - 1.4, colW: [3.5, 2.8, 3.0, 2.63], rowH: 0.45, ...tableStyle });
+  s.addText("EfficientNetV2-B2 was selected on the validation set, so the test set stayed untouched until the end. Its margin on 352 photographs is about ±2.8 points.", {
+    x: 0.7, y: 5.55, w: W - 1.4, h: 0.6, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 15, color: INK,
+  });
+  caption(s, 6, "Comparison of the three models");
+}
+
+/* ------------------------------------------------------------------ 17. per-dish */
+{
+  const s = slide("Results and evaluation (cont'd)");
+  label(s, "Performance for each dish");
+  const rows = [
+    head(["Dish", "Precision", "Recall", "F1-score", "Test photographs"]),
+    ...[["Jollof rice", "1.000", "0.980", "0.990", "51"], ["Moi moi", "0.964", "1.000", "0.982", "27"],
+        ["Ewedu soup", "0.955", "0.955", "0.955", "22"], ["Egusi soup", "0.938", "0.909", "0.923", "66"],
+        ["Puff puff", "0.857", "1.000", "0.923", "24"], ["Okra soup", "0.900", "0.915", "0.908", "59"],
+        ["Edikang Ikong", "0.923", "0.857", "0.889", "14"], ["Ogbono soup", "0.845", "0.896", "0.870", "67"],
+        ["Akara", "1.000", "0.727", "0.842", "22"]],
+    [{ text: "Average", options: { bold: true } }, ...["0.931", "0.915", "0.920", "352"].map((t) => ({ text: t, options: { bold: true } }))],
+  ];
+  s.addTable(rows, { x: 0.7, y: 1.65, w: 8.0, colW: [2.4, 1.35, 1.15, 1.3, 1.8], rowH: 0.42, ...tableStyle });
+  s.addText([
+    { text: "Precision", options: { bold: true, breakLine: true } },
+    { text: "When the system says \"jollof rice\", how often it is right.", options: { breakLine: true, paraSpaceAfter: 14 } },
+    { text: "Recall", options: { bold: true, breakLine: true } },
+    { text: "Of all the jollof photographs, how many it found.", options: { breakLine: true, paraSpaceAfter: 14 } },
+    { text: "F1-score", options: { bold: true, breakLine: true } },
+    { text: "The two balanced into one number, so a dish cannot look good by being cautious." },
+  ], { x: 8.9, y: 1.7, w: 3.7, h: 4.0, isTextBox: true, fontFace: FONT, fontSize: 14, color: INK, lineSpacingMultiple: 1.2 });
+  caption(s, 7, "Precision, recall and F1-score for each dish");
+}
+
+/* ------------------------------------------------------------------ 18. confusion matrix */
+{
+  const s = slide("Results and evaluation (cont'd)");
+  label(s, "Where the system makes mistakes");
+  s.addShape(pres.ShapeType.roundRect, { x: 0.7, y: 1.55, w: 5.6, h: 5.0, rectRadius: 0.06, fill: { color: "FFFFFF" }, line: { color: RULE, width: 1 } });
+  s.addImage({ path: img("kaggle/results/EfficientNetV2B2/confusion_matrix.png"), x: 0.85, y: 1.65, w: 5.3, h: 4.8, sizing: { type: "contain", w: 5.3, h: 4.8 } });
+  s.addText([
+    { text: "28 of 352 photographs were named wrongly, and they fall into two groups.", options: { breakLine: true, paraSpaceAfter: 14 } },
+    { text: "The draw soups", options: { bold: true, breakLine: true } },
+    { text: "Ogbono read as okra (5), okra as ogbono (3), egusi as ogbono (5). These soups share colour and texture, and are sometimes cooked together.", options: { breakLine: true, paraSpaceAfter: 14 } },
+    { text: "The fried snacks", options: { bold: true, breakLine: true } },
+    { text: "Akara read as puff puff (4). Both are fried dough balls of similar colour and shape.", options: { breakLine: true, paraSpaceAfter: 14 } },
+    { text: "These are the same confusions a person makes from a photograph alone, and the correct dish still appears in the top three answers every time." },
+  ], { x: 6.5, y: 1.6, w: 6.1, h: 4.8, isTextBox: true, fontFace: FONT, fontSize: 15, color: INK, lineSpacingMultiple: 1.2 });
+  caption(s, 8, "Confusion matrix on the test set", { w: 5.6 });
+}
+
+/* ------------------------------------------------------------------ 19. grad-cam */
+{
+  const s = slide("Results and evaluation (cont'd)");
+  label(s, "What the model looks at");
+  s.addText("A fair question is whether the model reads the food or the background. Grad-CAM colours the parts of a photograph that drove the answer: red means that area mattered most. Across all nine dishes the hot areas sit on the food itself, not on plates, cutlery or surroundings.", {
+    x: 0.7, y: 1.72, w: 11.9, h: 0.8, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 16, color: INK, lineSpacingMultiple: 1.15,
+  });
+  s.addShape(pres.ShapeType.roundRect, { x: 1.5, y: 2.6, w: 10.3, h: 3.8, rectRadius: 0.06, fill: { color: "FFFFFF" }, line: { color: RULE, width: 1 } });
+  s.addImage({ path: asset("gradcam-strip.png"), x: 1.65, y: 2.7, w: 10.0, h: 3.6, sizing: { type: "contain", w: 10.0, h: 3.6 } });
+  caption(s, 9, "Grad-CAM heatmaps: each photograph above the area the model used", { x: 1.5, w: 9 });
+}
+
+/* ------------------------------------------------------------------ 20. deployment */
+{
+  const s = slide("System implementation (cont'd)");
+  label(s, "Making the model small enough to host");
+  s.addText("The trained model needs TensorFlow, which uses about 600 MB of memory: more than a free hosting plan allows. The same network was exported to ONNX, a portable model format, and checked to give the same answers on all 352 test photographs.", {
+    x: 0.7, y: 1.75, w: 11.9, h: 0.8, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 16, color: INK, lineSpacingMultiple: 1.15,
+  });
+  const rows = [
+    head(["", "TensorFlow", "ONNX Runtime"]),
+    ["Correct on the test set", "324 of 352", "324 of 352, identical"],
+    ["Memory used", "600 MB", "149 MB"],
+    ["Time per photograph (laptop)", "about 1,000 ms", "61 ms"],
+    ["Size of the model file", "101 MB", "35 MB"],
+  ];
+  s.addTable(rows, { x: 0.7, y: 2.7, w: 7.6, colW: [3.4, 2.1, 2.1], rowH: 0.5, ...tableStyle });
+  s.addText([
+    { text: "Why this matters: ", options: { bold: true } },
+    { text: "the model now answers in about 60 milliseconds instead of a second, runs within the memory a free hosting plan allows, and can be downloaded in a third of the space, all without changing a single answer it gives." },
+  ], { x: 0.7, y: 5.2, w: 7.6, h: 1.2, isTextBox: true, fontFace: FONT, fontSize: 15, color: INK, lineSpacingMultiple: 1.15 });
+  box(s, { x: 8.7, y: 2.8, w: 3.9, h: 0.8, text: "Website (React)", fill: "FFFFFF", size: 14, bold: true });
+  arrow(s, 10.65, 3.65, 0, 0.5);
+  box(s, { x: 8.7, y: 4.2, w: 3.9, h: 0.8, text: "Interface (FastAPI)", fill: "FFFFFF", size: 14, bold: true });
+  arrow(s, 10.65, 5.05, 0, 0.5);
+  box(s, { x: 8.7, y: 5.6, w: 3.9, h: 0.8, text: "Model (35 MB, ONNX)", fill: POT, color: CREAM, size: 14, bold: true });
+  caption(s, 10, "Serving arrangement", { x: 8.7, w: 3.9 });
+}
+
+/* ------------------------------------------------------------------ 21. limitations */
+{
+  const s = slide("Limitations");
+  body(s, [
+    "The system knows nine dishes. It names only what it was taught, and answers for anything else will be wrong.",
+    "Edikang Ikong has 90 photographs, fewer than the others, so its score rests on 14 test photographs.",
+    "Dishes that look alike, particularly ogbono, okra and egusi, are confused about one time in ten.",
+    "One dish per photograph. A tray holding several dishes returns only the main one.",
+    "The photographs come from the internet rather than from Nigerian kitchens, so the system has not yet been tested on everyday phone photographs.",
+    "A small number of collage images remain in the test set, which the review did not catch.",
+  ], { fontSize: 18, y: 1.45, h: 5.4, lineSpacingMultiple: 1.2 });
+}
+
+/* ------------------------------------------------------------------ 22. conclusion */
+{
+  const s = slide("Conclusion and further work", { dark: true });
+  s.addText([
+    { text: "A system that recognises nine Nigerian dishes from a photograph has been built and measured. It is correct 92.1% of the time on photographs it has never seen, and the correct dish is among its top three answers every time.", options: { breakLine: true, paraSpaceAfter: 16 } },
+    { text: "The dataset behind it was cleaned, documented and published, which is a contribution in itself: 718 duplicates and 82 wrongly labelled photographs were removed, and a second public dataset was examined and rejected as a near-copy.", options: { breakLine: true, paraSpaceAfter: 16 } },
+    { text: "The model is served through a web application that runs on an ordinary phone browser." },
+  ], { x: 0.8, y: 1.5, w: 7.2, h: 4.2, isTextBox: true, fontFace: FONT, fontSize: 17, color: CREAM, lineSpacingMultiple: 1.25 });
+  s.addText("Further work", { x: 8.6, y: 1.5, w: 4, h: 0.4, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 16, bold: true, color: PALM });
+  s.addText([
+    { text: "Photograph dishes locally, in kitchens and bukas, and test the system on them.", options: { bullet: { code: "2022" }, breakLine: true, paraSpaceAfter: 12 } },
+    { text: "Add the dishes that were dropped, once enough photographs exist for each.", options: { bullet: { code: "2022" }, breakLine: true, paraSpaceAfter: 12 } },
+    { text: "Recognise several dishes in one photograph.", options: { bullet: { code: "2022" }, breakLine: true, paraSpaceAfter: 12 } },
+    { text: "Estimate portions and calories, the direction the related work points towards.", options: { bullet: { code: "2022" } } },
+  ], { x: 8.6, y: 2.0, w: 4.0, h: 3.6, isTextBox: true, fontFace: FONT, fontSize: 14, color: CREAM, lineSpacingMultiple: 1.15 });
+}
+
+/* ------------------------------------------------------------------ 23. references */
+{
+  const s = slide("References");
+  // [text, link]. Only addresses that are certain are linked; the rest stay plain.
+  const refs = [
+    ["Ajala, F.A., Folowosele, A.O., Jeremiah, Y.S., Atanda, O.G., Adigun, E.B. & Abdulkareem, Q.B. (2020). Implementation of Nigerian Indigenous Food Image Recognition System. International Journal of Software and Hardware Research in Engineering, 8(12), 41-49.", null],
+    ["Ataguba, G. et al. (2024). Exploring Deep Learning-Based Models for Sociocultural African Food Recognition System. Human Behavior and Emerging Technologies.", "https://onlinelibrary.wiley.com/doi/full/10.1155/2024/4443316"],
+    ["Ahmed Ayon, S., Ayon, M. & Rahman, M.M. (2021). FoodieCal: A convolutional neural network based food detection and calorie estimation system. ICCA 2021.", null],
+    ["Ciocca, G., Napoletano, P. & Schettini, R. (2018). Food-475: A new database for food recognition. Multimedia Tools and Applications, 77(18), 24047-24070.", null],
+    ["Nandy, S., Ghosh, A. & Gupta, S.D. (2024). The Food Recognition Using Supervised Machine Learning. YMER Digital, 23(05).", null],
+    ["Salim, N.O.M. et al. (2021). Study for food recognition system using deep learning. Journal of Physics: Conference Series, 1963, 012014.", "https://doi.org/10.1088/1742-6596/1963/1/012014"],
+    ["Tan, M. & Le, Q. (2021). EfficientNetV2: Smaller Models and Faster Training. International Conference on Machine Learning.", "https://arxiv.org/abs/2104.00298"],
+    ["Sandler, M., Howard, A., Zhu, M., Zhmoginov, A. & Chen, L. (2018). MobileNetV2: Inverted Residuals and Linear Bottlenecks. CVPR.", "https://arxiv.org/abs/1801.04381"],
+    ["Selvaraju, R.R. et al. (2017). Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization. ICCV.", "https://arxiv.org/abs/1610.02391"],
+    ["Igwe, U. (2022). Nigeria Food AI Dataset. Kaggle.", "https://www.kaggle.com/datasets/elinteerie/nigeria-food-ai-dataset"],
+  ];
+  s.addText(refs.map(([t, url], i) => ({
+    text: t,
+    options: {
+      breakLine: i < refs.length - 1, paraSpaceAfter: 8,
+      ...(url ? { hyperlink: { url, tooltip: url }, color: "1F5E4C", underline: true } : {}),
+    },
+  })), {
+    x: 0.7, y: 1.25, w: 11.9, h: 5.8, isTextBox: true, fontFace: FONT, fontSize: 13.5, color: INK, lineSpacingMultiple: 1.2,
+  });
+}
+
+/* ------------------------------------------------------------------ 24. thank you */
+{
+  const s = pres.addSlide();
+  s.background = { color: POT };
+  s.addImage({ path: asset("thanks-akara.jpg"), x: 0, y: 0, w: 5.6, h: H, sizing: { type: "cover", w: 5.6, h: H } });
+  s.addText("Thank you", {
+    x: 6.4, y: 2.7, w: 6.2, h: 1.2, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 48, bold: true, color: CREAM,
+  });
+  s.addText("Questions are welcome.", {
+    x: 6.4, y: 4.0, w: 6.2, h: 0.5, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 18, color: PALM,
+  });
+  s.addText("ENE-OKON, Ruth Effiom  ·  CSC/2018/077", {
+    x: 6.4, y: 5.1, w: 6.2, h: 0.4, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 14, color: "9FB3A6",
+  });
+  s.addText([
+    { text: "Dataset: ", options: { color: "9FB3A6" } },
+    { text: "Nigeria Food AI Dataset on Kaggle", options: { hyperlink: { url: "https://www.kaggle.com/datasets/elinteerie/nigeria-food-ai-dataset", tooltip: "Open the dataset" }, color: PALM, underline: true } },
+  ], { x: 6.4, y: 5.6, w: 6.2, h: 0.4, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 14 });
+  count += 1;
+}
+
+const out = path.join(here, "Nigerian-Meals-Image-Recognition-Defense.pptx");
+await pres.writeFile({ fileName: out });
+console.log(`wrote ${out} (${count} slides)`);

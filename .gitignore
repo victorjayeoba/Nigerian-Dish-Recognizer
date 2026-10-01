@@ -15,3 +15,7 @@ data/
 .playwright-mcp/
 .vscode/
 .DS_Store
+
+# deck build tooling
+kaggle/docs/deck/node_modules/
+kaggle/docs/deck/package-lock.json
