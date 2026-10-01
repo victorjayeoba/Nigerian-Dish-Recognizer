@@ -67,7 +67,7 @@ Final curated dataset (`data/build_dataset.py` → `data/nigerian_dishes_curated
 
 The "Duplicates" column also counts images filed under two dishes, and a few unreadable or tiny images.
 
-**Dropped:** garri and groundnut (97), Ofe Owerri (58), nkwobi (52), banga soup (49) and bitterleaf soup (49). Too few images.
+**Dropped before cleaning**, each starting with fewer than 100 images: garri and groundnut (97), Ofe Owerri (58), nkwobi (52), banga soup (49) and bitterleaf soup (49). Edikang Ikong started with 107, above the line, and fell to 90 after cleaning.
 
 **Label review:** 239 images were flagged because a cross-validated logistic regression on EfficientNetV2-B0 features disagreed strongly with their label. After checking each by hand, 82 were removed: wrong dish, ingredients or cooking steps, people or scenes, collages, packaging, or text-dominated images. The reasons are in `data/remove.txt`. On the same features, linear-probe accuracy rose from 81.3% to 84.0%.
 

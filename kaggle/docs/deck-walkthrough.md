@@ -56,7 +56,7 @@ Keep this one short. Nobody remembers an outline; they remember that you were or
 
 **Say this:** "The system recognises nine dishes: jollof rice, egusi, ogbono, okra, ewedu, edikang ikong, moi moi, akara and puff puff. These are the dishes I had enough photographs of. The counts are on screen, from 445 photographs for ogbono down to 90 for edikang ikong. It runs as a web application, so it opens in a phone browser and uses the phone camera; nothing to install."
 
-**If asked "why only nine?":** "Five more dishes were in the raw data, but after cleaning each had under 100 photographs. Below about 150 a dish cannot be learned reliably. Edikang ikong at 90 is my weakest dish, and it shows."
+**If asked "why only nine?":** "Five more dishes were in the raw data, but each started with fewer than 100 photographs: 97 down to 49. I set those aside before cleaning. Edikang ikong started with 107, just above my line, and cleaning reduced it to 90. It is my weakest dish, and the results show that."
 
 ---
 

@@ -317,7 +317,7 @@ const head = (cells) => cells.map((text) => ({
     { text: "Evaluation: ", options: { bold: true } },
     { text: "accuracy, precision, recall, F1-score, top-3 accuracy and a confusion matrix, plus Grad-CAM heatmaps showing which part of a photograph the model used." },
   ], { x: 0.7, y: 5.0, w: W - 1.4, h: 1.0, isTextBox: true, fontFace: FONT, fontSize: 16, color: INK, lineSpacingMultiple: 1.15 });
-  s.addText("Five dishes were set aside at the start: fewer than 100 photographs remained for each.", {
+  s.addText("Five dishes started with fewer than 100 photographs and were set aside. The nine kept all started above 100.", {
     x: 0.7, y: 3.5, w: 7.4, h: 0.3, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 13, color: MUTED,
   });
   caption(s, 1, "Dataset preparation pipeline", { x: 8.3, y: 3.5, w: 4.3 });

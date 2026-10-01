@@ -55,7 +55,7 @@ Nigerian dishes are badly served by existing food-recognition systems, which are
 | Jollof rice | 339 | Ewedu soup | 147 |
 | Edikang Ikong | 90 | **Total** | **2,344** |
 
-Five further dishes in the source dataset (garri and groundnut, Ofe Owerri, nkwobi, banga soup, bitterleaf soup) were dropped because fewer than 100 usable photographs remained after cleaning, which is too few to learn from.
+Five further dishes in the source dataset were dropped before cleaning because each had fewer than 100 photographs to begin with: garri and groundnut (97), Ofe Owerri (58), nkwobi (52), banga soup (49) and bitterleaf soup (49). Edikang Ikong started with 107 and was kept; cleaning reduced it to 90, which is why it is the weakest dish.
 
 **Rule used for labelling:** a soup served with a swallow (eba, amala, pounded yam) is labelled by the soup, because the soup is what distinguishes the meal.
 
