@@ -84,9 +84,9 @@ Keep this one short. Nobody remembers an outline; they remember that you were or
 
 ## Slide 9 — Methodology
 
-**On screen:** the pipeline diagram (3,464 raw photographs → clean → remove duplicates → check labels → review by hand → 2,344 photographs), and two paragraphs on training and evaluation.
+**On screen:** the pipeline diagram (3,449 raw photographs → keep nine dishes → remove duplicates → check labels → review by hand → 2,344 photographs), and two paragraphs on training and evaluation.
 
-**Say this:** "This is the whole method in one line. I started with 3,464 photographs across 14 dishes. I cleaned them, removed duplicates, checked the labels, reviewed the flagged ones by hand, and ended with 2,344 photographs across nine dishes. Then the dataset was split: 70% to train on, 15% to check progress during training, and 15% kept back and never touched until the end. Three pre-trained networks were fine-tuned on the training photographs; the validation set chose the winner; the held-back test set produced every number I report today."
+**Say this:** "This is the whole method in one line. I started with 3,449 photographs across 14 dishes. Five dishes had too few photographs, so nine were kept, which is 3,144. Cleaning and duplicate removal took out 718. A label check flagged 239, and after looking at each one I removed 82. That leaves 2,344 photographs across nine dishes. Then the dataset was split: 70% to train on, 15% to check progress during training, and 15% kept back and never touched until the end. Three pre-trained networks were fine-tuned on the training photographs; the validation set chose the winner; the held-back test set produced every number I report today."
 
 **Key sentence to land:** "The test photographs were used once, at the very end. That is what makes the 92.1% honest."
 

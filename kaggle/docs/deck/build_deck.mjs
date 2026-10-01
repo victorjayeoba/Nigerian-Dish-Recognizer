@@ -295,10 +295,10 @@ const head = (cells) => cells.map((text) => ({
   const s = slide("Methodology");
   label(s, "From raw photographs to a trained model");
   const steps = [
-    ["3,464 raw\nphotographs", "14 dishes, scraped"],
-    ["Clean", "rotation, colour, size"],
-    ["Remove\nduplicates", "perceptual hashing"],
-    ["Check\nlabels", "cross-validated"],
+    ["3,449 raw\nphotographs", "14 dishes, scraped"],
+    ["Keep nine\ndishes", "3,144 left"],
+    ["Remove\nduplicates", "718 removed"],
+    ["Check\nlabels", "239 flagged"],
     ["Review\nby hand", "82 removed"],
     ["2,344\nphotographs", "9 dishes"],
   ];
@@ -317,7 +317,10 @@ const head = (cells) => cells.map((text) => ({
     { text: "Evaluation: ", options: { bold: true } },
     { text: "accuracy, precision, recall, F1-score, top-3 accuracy and a confusion matrix, plus Grad-CAM heatmaps showing which part of a photograph the model used." },
   ], { x: 0.7, y: 5.0, w: W - 1.4, h: 1.0, isTextBox: true, fontFace: FONT, fontSize: 16, color: INK, lineSpacingMultiple: 1.15 });
-  caption(s, 1, "Dataset preparation pipeline", { y: 3.55 });
+  s.addText("Five dishes were set aside at the start: fewer than 100 photographs remained for each.", {
+    x: 0.7, y: 3.5, w: 7.4, h: 0.3, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 13, color: MUTED,
+  });
+  caption(s, 1, "Dataset preparation pipeline", { x: 8.3, y: 3.5, w: 4.3 });
 }
 
 /* ------------------------------------------------------------------ 10. the dataset problem */

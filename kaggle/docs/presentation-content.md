@@ -66,7 +66,7 @@ Five further dishes in the source dataset (garri and groundnut, Ofe Owerri, nkwo
 This section is the strongest part of the project's method, and it is worth its own slide. The raw dataset was not usable as downloaded.
 
 ### 5.1 What came in
-3,464 photographs across 14 dishes, collected by the dataset's author from Bing and Facebook. No licence is stated, so the dataset is cited rather than redistributed.
+3,449 photographs across 14 dishes, collected by the dataset's author from Bing and Facebook. No licence is stated, so the dataset is cited rather than redistributed.
 
 ### 5.2 Three problems found
 1. **Duplicates: 718 photographs, about 21%.** Scraped collections repeat the same picture at different sizes. If one copy lands in training and another in the test set, the model is tested on a photograph it has already learned, and the accuracy reported is higher than the truth.
@@ -99,7 +99,8 @@ Training a network from nothing needs millions of photographs. Instead the proje
 
 ```mermaid
 flowchart LR
-  A[3,464 raw photographs<br/>14 dishes] --> B[Clean<br/>rotation, RGB, size]
+  A[3,449 raw photographs<br/>14 dishes] --> A2[Nine dishes kept<br/>3,144 photographs]
+  A2 --> B[Clean<br/>rotation, RGB, size]
   B --> C[Remove duplicates<br/>perceptual hash]
   C --> D[Flag wrong labels<br/>cross-validated check]
   D --> E[Review by hand<br/>82 removed]
