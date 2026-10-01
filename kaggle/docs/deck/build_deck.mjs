@@ -267,9 +267,9 @@ const head = (cells) => cells.map((text) => ({
   const s = slide("Related works (1 of 2)");
   const rows = [
     head(["Study", "What was done", "What was missing"]),
-    ["Nandy et al. (2024)", "Compared supervised learning models for food recognition, with careful feature extraction and preprocessing.", "Trained on general food, not Nigerian dishes."],
+    [{ text: "Nandy et al. (2024)", options: { hyperlink: { url: "https://www.researchgate.net/publication/381107083_The_Food_Recognition_Using_Supervised_Machine_Learning", tooltip: "Open the paper" }, color: "1F5E4C", underline: true } }, "Compared supervised learning models for food recognition, with careful feature extraction and preprocessing.", "Trained on general food, not Nigerian dishes."],
     ["GaneshGaurava et al. (2021)", "CNN and SVM behind a mobile app that recognises food and estimates calories.", "Dish list does not cover Nigerian meals."],
-    ["Ajala et al. (2020)", "Nigerian indigenous food recognition using CNNs on a curated dataset.", "Small dataset; no application for people to use."],
+    [{ text: "Ajala et al. (2020)", options: { hyperlink: { url: "https://ijournals.in/ijshre-volume-8-issue-12/", tooltip: "Open the journal issue" }, color: "1F5E4C", underline: true } }, "Nigerian indigenous food recognition using CNNs on a curated dataset.", "Small dataset; no application for people to use."],
   ];
   s.addTable(rows, { x: 0.7, y: 1.5, w: W - 1.4, colW: [2.8, 5.2, 3.93], rowH: [0.45, 1.35, 1.35, 1.35], ...tableStyle });
   s.addText("Each of these studies trains a model and stops there. None of them publishes a cleaned Nigerian dataset, and none leaves behind something a person can use.", {
@@ -598,11 +598,11 @@ const head = (cells) => cells.map((text) => ({
   const s = slide("References");
   // [text, link]. Only addresses that are certain are linked; the rest stay plain.
   const refs = [
-    ["Ajala, F.A., Folowosele, A.O., Jeremiah, Y.S., Atanda, O.G., Adigun, E.B. & Abdulkareem, Q.B. (2020). Implementation of Nigerian Indigenous Food Image Recognition System. International Journal of Software and Hardware Research in Engineering, 8(12), 41-49.", null],
+    ["Ajala, F.A., Folowosele, A.O., Jeremiah, Y.S., Atanda, O.G., Adigun, E.B. & Abdulkareem, Q.B. (2020). Implementation of Nigerian Indigenous Food Image Recognition System. International Journal of Software and Hardware Research in Engineering, 8(12), 41-49.", "https://ijournals.in/ijshre-volume-8-issue-12/"],
     ["Ataguba, G. et al. (2024). Exploring Deep Learning-Based Models for Sociocultural African Food Recognition System. Human Behavior and Emerging Technologies.", "https://onlinelibrary.wiley.com/doi/full/10.1155/2024/4443316"],
-    ["Ahmed Ayon, S., Ayon, M. & Rahman, M.M. (2021). FoodieCal: A convolutional neural network based food detection and calorie estimation system. ICCA 2021.", null],
-    ["Ciocca, G., Napoletano, P. & Schettini, R. (2018). Food-475: A new database for food recognition. Multimedia Tools and Applications, 77(18), 24047-24070.", null],
-    ["Nandy, S., Ghosh, A. & Gupta, S.D. (2024). The Food Recognition Using Supervised Machine Learning. YMER Digital, 23(05).", null],
+    ["Ahmed Ayon, S., Ayon, M. & Rahman, M.M. (2021). FoodieCal: A convolutional neural network based food detection and calorie estimation system. ICCA 2021.", "https://ieeexplore.ieee.org/document/9428820/"],
+    ["Ciocca, G., Napoletano, P. & Schettini, R. (2018). Food-475: A new database for food recognition. Multimedia Tools and Applications, 77(18), 24047-24070.", "http://www.ivl.disco.unimib.it/activities/food475db/"],
+    ["Nandy, S., Ghosh, A. & Gupta, S.D. (2024). The Food Recognition Using Supervised Machine Learning. YMER Digital, 23(05).", "https://www.researchgate.net/publication/381107083_The_Food_Recognition_Using_Supervised_Machine_Learning"],
     ["Salim, N.O.M. et al. (2021). Study for food recognition system using deep learning. Journal of Physics: Conference Series, 1963, 012014.", "https://doi.org/10.1088/1742-6596/1963/1/012014"],
     ["Tan, M. & Le, Q. (2021). EfficientNetV2: Smaller Models and Faster Training. International Conference on Machine Learning.", "https://arxiv.org/abs/2104.00298"],
     ["Sandler, M., Howard, A., Zhu, M., Zhmoginov, A. & Chen, L. (2018). MobileNetV2: Inverted Residuals and Linear Bottlenecks. CVPR.", "https://arxiv.org/abs/1801.04381"],
