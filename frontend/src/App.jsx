@@ -2,10 +2,12 @@ import { useEffect, useRef, useState } from "react";
 import PhotoStage from "./components/PhotoStage.jsx";
 import SampleStrip from "./components/SampleStrip.jsx";
 import ResultCard from "./components/ResultCard.jsx";
-import { fileFromUrl, listDishes, recogniseDish } from "./api.js";
+import DishDetail from "./components/DishDetail.jsx";
+import { fileFromUrl, listDishDetails, listDishes, recogniseDish } from "./api.js";
 
 export default function App() {
   const [dishes, setDishes] = useState([]);
+  const [details, setDetails] = useState({});
   const [photo, setPhoto] = useState(null);
   const [result, setResult] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -17,6 +19,7 @@ export default function App() {
     listDishes()
       .then(setDishes)
       .catch(() => setError("Cannot reach the server. Start the backend, then reload this page."));
+    listDishDetails().then(setDetails).catch(() => {});
   }, []);
 
   async function run(file, previewUrl) {
@@ -66,6 +69,7 @@ export default function App() {
 
         {error && <p className="error">{error}</p>}
         {result && <ResultCard result={result} />}
+        {result && result.certain && <DishDetail dish={details[result.id]} />}
 
         <SampleStrip onPick={onPickSample} disabled={busy} />
       </main>

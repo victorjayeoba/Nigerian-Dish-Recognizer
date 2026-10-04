@@ -28,6 +28,9 @@ def load():
     import onnxruntime
     session = onnxruntime.InferenceSession(str(onnx), providers=["CPUExecutionProvider"])
     labels = json.loads((MODEL_DIR / "labels.json").read_text())
+    dishes = json.loads((Path(__file__).parent / "dishes.json").read_text(encoding="utf-8"))
+    for label in labels:                                    # ingredients, preparation, what is good about it
+        label.update(dishes.get(label["id"], {}))
     info = json.loads((MODEL_DIR / "model_info.json").read_text()) if (MODEL_DIR / "model_info.json").exists() else {}
     return session, labels, info
 

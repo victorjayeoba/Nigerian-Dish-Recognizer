@@ -1,0 +1,155 @@
+{
+  "jollof_rice": {
+    "name": "Jollof rice",
+    "summary": "Rice cooked in a seasoned tomato and pepper base until it takes on the colour and flavour of the sauce. Eaten across West Africa, with the Nigerian version known for its smoky finish.",
+    "ingredients": ["Long-grain parboiled rice", "Tomatoes", "Red bell pepper and scotch bonnet", "Onions", "Tomato paste", "Vegetable oil", "Stock or seasoning cubes", "Bay leaf, thyme and curry powder", "Salt"],
+    "preparation": [
+      "Blend the tomatoes, peppers and onion into a smooth base.",
+      "Fry tomato paste in hot oil, then add the blended base and cook it down until the raw taste is gone.",
+      "Season with stock, thyme, curry and bay leaf.",
+      "Stir in the washed rice, add just enough liquid to cover, and cook on low heat until the rice is tender and the liquid is gone."
+    ],
+    "good_to_know": [
+      "A source of carbohydrate, so it is usually served with protein such as chicken, beef or fish.",
+      "The tomato base carries lycopene and vitamin C.",
+      "Often served with fried plantain, salad or moi moi."
+    ],
+    "serve_with": "Chicken, beef, fish, fried plantain or salad"
+  },
+  "egusi_soup": {
+    "name": "Egusi soup",
+    "summary": "A thick soup built on ground melon seeds, cooked with palm oil, leafy vegetables and meat or fish. Eaten throughout Nigeria, with the texture varying from lumpy to smooth by household.",
+    "ingredients": ["Ground egusi (melon) seeds", "Palm oil", "Leafy vegetables such as ugu or spinach", "Assorted meat, stockfish or dried fish", "Crayfish", "Onions", "Scotch bonnet pepper", "Locust beans (iru), optional", "Seasoning and salt"],
+    "preparation": [
+      "Boil the meat and fish with onion and seasoning, keeping the stock.",
+      "Mix the ground egusi with a little water or oil into a paste.",
+      "Heat palm oil, add the egusi and let it fry in lumps or stir it smooth, depending on the style.",
+      "Add the stock, meat, crayfish and pepper, simmer, then stir in the vegetables near the end."
+    ],
+    "good_to_know": [
+      "Melon seeds supply protein and healthy fats.",
+      "The leafy vegetables add fibre, iron and vitamin A.",
+      "Palm oil is energy-dense, so the quantity is worth watching."
+    ],
+    "serve_with": "Pounded yam, eba, fufu or semovita"
+  },
+  "ogbono_soup": {
+    "name": "Ogbono soup",
+    "summary": "A draw soup thickened with ground ogbono (wild mango) seeds, which give it its characteristic stretch. Close in appearance to okra soup, which is why the two are easily confused.",
+    "ingredients": ["Ground ogbono seeds", "Palm oil", "Assorted meat, stockfish or dried fish", "Crayfish", "Leafy vegetables such as ugu or bitterleaf", "Onions", "Pepper", "Locust beans (iru), optional", "Seasoning and salt"],
+    "preparation": [
+      "Boil the meat and fish and keep the stock.",
+      "Dissolve the ground ogbono in warm palm oil over low heat until it draws.",
+      "Add the stock a little at a time, stirring so it does not form lumps.",
+      "Add the meat, crayfish and pepper, simmer briefly, then add the vegetables."
+    ],
+    "good_to_know": [
+      "Ogbono seeds contain fibre and healthy fats.",
+      "The draw texture makes it easier to swallow, which is why it is popular with swallow foods.",
+      "Cooking it too long reduces the draw."
+    ],
+    "serve_with": "Eba, pounded yam, fufu or semovita"
+  },
+  "okra_soup": {
+    "name": "Okra soup",
+    "summary": "A draw soup made from chopped or grated okra, cooked briefly so it keeps its stretch and bite. Sometimes cooked together with ogbono or with a vegetable such as ugu.",
+    "ingredients": ["Fresh okra", "Palm oil", "Assorted meat, stockfish or dried fish", "Crayfish", "Onions", "Scotch bonnet pepper", "Ugu or spinach, optional", "Locust beans (iru), optional", "Seasoning and salt"],
+    "preparation": [
+      "Boil the meat and fish with seasoning and keep the stock.",
+      "Chop or grate the okra; finer cuts draw more.",
+      "Bring the stock to a boil with palm oil, crayfish and pepper.",
+      "Add the okra and cook only a few minutes, so it stays green and keeps its draw, then add vegetables if using."
+    ],
+    "good_to_know": [
+      "Okra is low in calories and a good source of fibre, folate and vitamin C.",
+      "Overcooking destroys both the colour and the draw.",
+      "Often cooked with ogbono, which is one reason the two look alike in photographs."
+    ],
+    "serve_with": "Eba, fufu, pounded yam or semovita"
+  },
+  "ewedu_soup": {
+    "name": "Ewedu soup",
+    "summary": "A smooth green soup made from jute leaves, traditionally beaten with a broom whisk (ijabe) until fine. A Yoruba staple, usually served alongside a tomato stew rather than alone.",
+    "ingredients": ["Fresh ewedu (jute) leaves", "Locust beans (iru)", "Ground crayfish", "Potash or baking soda, optional", "Seasoning and salt"],
+    "preparation": [
+      "Pick and wash the leaves, discarding the stalks.",
+      "Boil a small amount of water with locust beans and seasoning.",
+      "Add the leaves and cook briefly until soft.",
+      "Beat with a broom whisk or blend quickly, keeping the soup green rather than dark."
+    ],
+    "good_to_know": [
+      "Jute leaves are rich in vitamin A, vitamin C and iron.",
+      "It is light and low in fat on its own; the stew served with it carries most of the oil.",
+      "The classic combination is ewedu, buka stew and amala, known as abula."
+    ],
+    "serve_with": "Amala, with buka stew and assorted meat"
+  },
+  "edikang_ikong": {
+    "name": "Edikang Ikong",
+    "summary": "A rich vegetable soup from the Efik and Ibibio people of Cross River and Akwa Ibom, made with a generous mix of waterleaf and ugu, meat and dried fish.",
+    "ingredients": ["Ugu (fluted pumpkin) leaves", "Waterleaf", "Palm oil", "Assorted meat and shaki", "Dried fish and stockfish", "Periwinkle, optional", "Crayfish", "Onions", "Pepper", "Seasoning and salt"],
+    "preparation": [
+      "Boil the meat, stockfish and shaki with onion and seasoning until tender.",
+      "Add palm oil, crayfish, pepper and periwinkle to the pot with a little stock.",
+      "Add the waterleaf first and let it cook down.",
+      "Add the ugu last and take the pot off the heat quickly, so the leaves stay green."
+    ],
+    "good_to_know": [
+      "Heavy on vegetables, so it supplies fibre, iron, vitamin A and vitamin C.",
+      "Traditionally cooked with very little water, since the waterleaf releases its own.",
+      "Known as a celebration soup because of the quantity of meat and fish it carries."
+    ],
+    "serve_with": "Pounded yam, eba, fufu or semovita"
+  },
+  "moi_moi": {
+    "name": "Moi moi",
+    "summary": "A steamed pudding of blended peeled beans, peppers and onion, cooked in leaves, foil or small bowls. Served on its own or beside rice and other dishes.",
+    "ingredients": ["Peeled brown or black-eyed beans", "Red bell pepper and scotch bonnet", "Onions", "Vegetable oil", "Stock or seasoning cubes", "Boiled egg, fish or corned beef, optional", "Salt"],
+    "preparation": [
+      "Soak and peel the beans, then blend with pepper and onion into a smooth batter.",
+      "Season the batter and loosen it with stock until it pours easily.",
+      "Pour into leaves, foil cups or small bowls, adding egg or fish if using.",
+      "Steam for about 45 minutes until set and firm to the touch."
+    ],
+    "good_to_know": [
+      "Beans make it a good plant source of protein and fibre.",
+      "It is steamed rather than fried, so it carries less oil than many alternatives.",
+      "Commonly eaten with pap, rice, garri or bread."
+    ],
+    "serve_with": "Pap (ogi), jollof rice, bread or on its own"
+  },
+  "akara": {
+    "name": "Akara",
+    "summary": "Fritters of peeled beans blended with pepper and onion and deep-fried until golden. A breakfast and street food staple, closely related in batter to moi moi.",
+    "ingredients": ["Peeled brown or black-eyed beans", "Onions", "Scotch bonnet pepper", "Salt", "Vegetable oil for frying"],
+    "preparation": [
+      "Soak and peel the beans, then blend thick with onion and pepper, using as little water as possible.",
+      "Whisk the batter well so it traps air and fries light.",
+      "Season with salt.",
+      "Scoop into hot oil and fry until golden brown on both sides."
+    ],
+    "good_to_know": [
+      "Beans provide protein and fibre, making it more filling than most fried snacks.",
+      "It absorbs oil during frying, so draining it well matters.",
+      "Usually eaten with pap, bread or custard at breakfast."
+    ],
+    "serve_with": "Pap (ogi), bread or custard"
+  },
+  "puff_puff": {
+    "name": "Puff puff",
+    "summary": "Sweet, deep-fried dough balls made from a yeast batter, soft inside with a light crust. A party and street snack, similar in appearance to akara but made from flour and sugar.",
+    "ingredients": ["Plain flour", "Yeast", "Sugar", "Warm water", "Nutmeg, optional", "Salt", "Vegetable oil for frying"],
+    "preparation": [
+      "Mix flour, sugar, yeast, nutmeg and salt with warm water into a thick, sticky batter.",
+      "Cover and leave in a warm place until it rises and bubbles, about an hour.",
+      "Scoop balls of batter into hot oil by hand or with a spoon.",
+      "Fry until deep golden, turning so they brown evenly, then drain."
+    ],
+    "good_to_know": [
+      "Mostly carbohydrate and sugar, so it is a treat rather than a meal.",
+      "The batter must rise properly, or the result is dense instead of airy.",
+      "Distinguished from akara by its sweetness and its smooth, round shape."
+    ],
+    "serve_with": "Eaten on its own, or with a drink such as zobo"
+  }
+}

@@ -260,3 +260,52 @@ footer p { margin: 0 0 4px; }
   .samples-row { grid-template-columns: repeat(3, 1fr); }
   .actions { flex-direction: column; }
 }
+
+/* ---------- what the dish is: ingredients, method, notes ---------- */
+
+.detail {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1.5px solid var(--rule);
+}
+
+.detail-summary { margin: 0 0 18px; color: var(--quiet); }
+
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+
+.tab {
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 0.92rem;
+  color: var(--quiet);
+  background: transparent;
+  border: 1.5px solid var(--rule);
+  border-radius: 99px;
+  cursor: pointer;
+}
+
+.tab.is-on { color: var(--pot); background: var(--palm); border-color: var(--palm); font-weight: 600; }
+.tab:hover:not(.is-on) { color: var(--enamel); }
+
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
+.chips li {
+  padding: 7px 12px;
+  background: rgba(247, 241, 227, 0.07);
+  border-radius: 8px;
+  font-size: 0.92rem;
+  color: var(--enamel);
+}
+
+.steps { margin: 0; padding-left: 1.3em; color: var(--enamel); }
+.steps li { margin-bottom: 10px; }
+
+.notes { list-style: none; margin: 0; padding: 0; }
+.notes li {
+  position: relative;
+  padding-left: 1.3em;
+  margin-bottom: 10px;
+  color: var(--enamel);
+}
+.notes li::before { content: "·"; position: absolute; left: 0.4em; color: var(--palm); font-weight: 700; }
+
+.serve { margin: 16px 0 0; color: var(--quiet); font-size: 0.92rem; }

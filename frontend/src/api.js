@@ -8,6 +8,12 @@ export async function listDishes() {
   return (await response.json()).classes;
 }
 
+export async function listDishDetails() {
+  const response = await fetch(`${API}/api/dishes`);
+  if (!response.ok) throw new Error("Cannot reach the server.");
+  return (await response.json()).dishes;
+}
+
 export async function recogniseDish(file) {
   const body = new FormData();
   body.append("file", file);

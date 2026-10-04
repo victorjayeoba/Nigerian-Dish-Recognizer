@@ -33,6 +33,12 @@ def health():
     return {"status": "ok", "model": INFO.get("model", "unknown"), "classes": len(LABELS)}
 
 
+@app.get("/api/dishes")
+def dishes():
+    """Everything the site shows about a dish once it has been recognised."""
+    return {"dishes": {d["id"]: d for d in LABELS}}
+
+
 @app.get("/api/classes")
 def classes():
     return {"classes": LABELS}
