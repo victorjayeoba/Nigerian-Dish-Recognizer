@@ -36,6 +36,8 @@ pres.title = "Development of an Image Recognition System for Nigerian Meals";
 
 /* Speaker notes: what to say, and the answer to the question each slide invites.
    They appear in PowerPoint's Presenter View; the audience never sees them. */
+/* Speaker notes: what to say, and the answer to the question each slide invites.
+   They appear in PowerPoint's Presenter View; the audience never sees them. */
 const NOTES = {
   1: "Good morning. My name is Ruth Effiom Ene-Okon, matric number CSC/2018/077. My project is the development of an image recognition system for Nigerian meals, supervised by Dr. Lawal. The system I will show you names a Nigerian dish from a photograph.",
   2: "I will start with the problem and the scope, then related work, then how I built it, then the results and what the system still cannot do. Keep this slide short.",
@@ -45,22 +47,25 @@ const NOTES = {
   6: "The aim was a system that recognises Nigerian dishes from photographs through a web application. Four objectives: clean a dataset and design the system; train a model; build the application and connect it; measure with accuracy, precision, recall, F1 and a confusion matrix. All four are done.\n\nIf asked about the change from mobile: it was approved by my supervisor. It still runs on a phone and uses the camera, but needs no installation.",
   7: "Nandy and colleagues compared supervised models and showed how much preprocessing matters, but worked on general food. GaneshGaurava and colleagues put a CNN and an SVM behind a mobile app with calorie estimation, which is the shape of system I wanted, but no Nigerian dishes. Ajala and colleagues is the closest work: Nigerian indigenous food recognition with CNNs, but a small dataset and no application.",
   8: "Madhura and colleagues concluded that dataset diversity drives accuracy, which my own results support. Ataguba and colleagues is the strongest related work: deep learning on African food, Inception-v3 at 94.5 per cent accuracy and 87 per cent precision on Nigerian jollof, but pan-African and with no deployed system. The common gap: this work either skips Nigerian dishes or stops at the model.",
-  9: "This is the whole method. 3,449 photographs across 14 dishes came in. Five dishes started below 100 photographs, so nine were kept, which is 3,144. Duplicate removal took out 718. A label check flagged 239, and after looking at each one I removed 82. That leaves 2,344. The split is 70 per cent training, 15 validation, 15 test.\n\nThe sentence that matters: the test photographs were used once, at the very end. That is what makes 92.1 per cent honest.",
+  9: "This is the whole method. 3,449 photographs across 14 dishes came in. Five dishes started below 100 photographs, so nine were kept, which is 3,144. Duplicate removal took out 718. A label check flagged 239, and after looking at each one I removed 82. That leaves 2,344. The split is 70 per cent training, 15 validation, 15 test.\n\nThe sentence that matters: the test photographs were used once, at the very end. That is what makes 92.1 per cent honest.\n\nThe model is a convolutional neural network and I used transfer learning. Rather than training from nothing, which needs millions of photographs, I started from EfficientNetV2-B2 already trained on ImageNet, 1.2 million general images. Training ran in two stages: first the pre-trained network is frozen and only the new nine-dish layer learns, because its starting values are random and its early corrections would damage the features I want to keep; then everything unlocks and fine-tunes with a learning rate ten times smaller.\n\nAugmentation means each photograph is randomly flipped, rotated, zoomed and brightened during training, so the model cannot memorise pictures. Class weights make the small dishes count for more. Early stopping halts training when the validation score stops improving. I also kept batch-normalisation layers frozen, because their statistics come from 1.2 million images and updating them on 1,640 would make them noisier.",
   10: "This is the part of the work I am most confident about. Three problems. Duplicates: 718 photographs, about one in five, the same picture repeated. That matters because if one copy is in training and another in test, the model is tested on what it memorised and the accuracy is not real, so duplicates were removed before splitting. Wrong labels: a cross-validated check flagged 239 photographs whose appearance disagreed with their label; I examined each and removed 82 that were raw ingredients, cooking steps, packaging, people, collages or simply a different dish. I kept the 157 that were correct but difficult, because removing hard examples would flatter my own results. The payoff is measured: 81.3 to 84.0 per cent from the label clean-up alone, with nothing else changed.\n\nIf asked what cross-validated means: the data is split into five parts, a simple model trains on four and judges the fifth, rotated five times, so every photograph is judged by a model that never saw it.",
   11: "The final dataset: 2,344 photographs, 1,640 training, 352 validation, 352 test, split so each dish keeps its proportion in every part. I also examined a second published dataset that appeared to add 1,546 photographs. 97.5 per cent of its files were byte-for-byte identical to files I already had, so it is largely a re-upload and I left it out.",
-  12: "The model is a convolutional neural network and I used transfer learning. Rather than training from nothing, which needs millions of photographs, I started from EfficientNetV2-B2 already trained on ImageNet, 1.2 million general images. Training ran in two stages: first the pre-trained network is frozen and only the new nine-dish layer learns, because its starting values are random and its early corrections would damage the features I want to keep; then everything unlocks and fine-tunes with a learning rate ten times smaller.\n\nAugmentation means each photograph is randomly flipped, rotated, zoomed and brightened during training, so the model cannot memorise pictures. Class weights make the small dishes count for more. Early stopping halts training when the validation score stops improving. I also kept batch-normalisation layers frozen, because their statistics come from 1.2 million images and updating them on 1,640 would make them noisier.",
-  13: "A photograph is taken or uploaded in the browser. The interface checks it is an image and not too large. It is prepared exactly as the training photographs were: straightened if the phone saved it sideways, converted to colour, shrunk. The model reads it twice, normally and mirrored, and averages the two. The answer is the dish, a confidence score and the next two guesses.\n\nThe point to land: preparation here is identical to preparation during training. If they differ, accuracy quietly drops and nothing warns you.",
-  14: "This is the working system. On the laptop, egusi recognised at 96 per cent confidence in 128 milliseconds. On the phone the button opens the camera directly. Below the answer it shows the next two most likely dishes, and under 50 per cent confidence it says it is not sure rather than naming a dish it does not believe. Six sample dishes are built in for demonstrating indoors.\n\nThen demonstrate live if the laptop is ready. If anything fails, carry on with these screenshots.",
-  15: "On 352 photographs the model had never seen, it names the dish correctly 92.1 per cent of the time. The correct dish is in its top three answers 100 per cent of the time, which is why the application shows three. F1 averaged across the nine dishes is 0.92, precision 0.93. For context, the author of the dataset reported 81 to 83 per cent on his own model, and my first run before the clean-up reached 87.1 per cent.\n\nIf asked whether that comparison is fair: his model covered 14 dishes to my nine, and he reported validation accuracy where I report test accuracy, so I treat it as a reference point rather than a strict comparison.\n\nIf asked how exact: 324 correct out of 352, margin about plus or minus 2.8 points.",
-  16: "Three models on exactly the same data. MobileNetV2, 2.3 million parameters, 89.8 per cent. EfficientNetV2-B0, 5.9 million, 89.2 per cent. EfficientNetV2-B2, 8.8 million at 260 pixels, 92.1 per cent. I selected B2 on the validation set, not the test set, so the test numbers stay honest.\n\nEach model runs at the input size it was designed and pre-trained for: 224 pixels for the first two, 260 for B2. If asked whether that makes the comparison unfair: it compares the models as they are meant to be used, and isolating resolution alone would be a sensible extension.\n\nNote that MobileNetV2 beats B0 on test but loses on validation. A one-point difference on 352 photographs is inside the noise; only the B2 gap is a real difference.",
-  17: "Accuracy alone can hide a weak dish, so here is every dish separately. Jollof is strongest at 0.99 F1. Akara is weakest at 0.73 recall: of 22 akara photographs it found 16. Its precision is 1.00, so when it does say akara it is always right; it just misses some.\n\nPrecision is: when it says jollof, how often it is right. Recall is: of all the jollof photographs, how many it found. F1 combines the two and leans towards the worse of them, so a dish cannot look good by being cautious. I average across the nine dishes so the small dishes count as much as the large ones.",
-  18: "Twenty-eight of 352 were wrong, and they cluster. Ogbono read as okra five times, okra as ogbono three times, egusi as ogbono five times: these are the draw soups, similar in colour and texture and sometimes cooked together. The other cluster is akara read as puff puff four times, both fried dough balls. In every one of these cases the correct dish was still in the top three.\n\nHow to read it: rows are the true dish, columns are what the system said. The diagonal is correct. Reading across a row shows what a dish was mistaken for; reading down a column shows what the system over-claimed. The ogbono column has the most strays, which is why its precision is lowest at 0.845.",
-  19: "A fair challenge to any image model is whether it reads the food or the background. Grad-CAM colours the parts of the photograph that drove the answer, red being strongest. On the jollof the heat sits on the rice, on the egusi on the soup rather than the swallow beside it, on the akara on the fried balls. The model is looking at the food.",
-  20: "One engineering problem worth reporting. The trained model needs TensorFlow, about 600 MB of memory, more than a free hosting plan allows. I exported the same network to ONNX, a portable model format, and checked it on all 352 test photographs: identical answers, 324 correct either way. Memory fell from 600 MB to 149 MB, answer time from about a second to 61 milliseconds, and the file from 101 MB to 35 MB.\n\nIf asked whether conversion changed the results: no, and I verified that rather than assuming it. The outputs match to seven decimal places.",
-  21: "Six honest limitations. Nine dishes only. Edikang ikong has 90 photographs, so its score rests on 14 test photographs. The draw soups are confused about one time in ten. One dish per photograph. The photographs come from the internet rather than Nigerian kitchens, so the system has not been tested on everyday phone pictures. And a few collage images remain in the test set.\n\nIf asked how to fix the main one: photograph dishes locally, twenty to thirty per dish, and test on those.",
-  22: "To conclude: a system that recognises nine Nigerian dishes has been built and measured, correct 92.1 per cent of the time on photographs it has never seen, with the correct dish in the top three every time. The dataset behind it was cleaned, documented and published, which I consider a contribution in itself. Further work: photograph dishes locally, add the dishes I dropped, recognise several dishes in one photograph, and estimate portions and calories.",
-  23: "My references. Do not read them aloud. The links are clickable in both the PowerPoint and the PDF.",
-  24: "Thank you. I am happy to take questions. Then stop talking; silence after a presentation is normal and it is not my job to fill it.",
+  12: "A photograph is taken or uploaded in the browser. The interface checks it is an image and not too large. It is prepared exactly as the training photographs were: straightened if the phone saved it sideways, converted to colour, shrunk. The model reads it twice, normally and mirrored, and averages the two. The answer is the dish, a confidence score and the next two guesses.\n\nThe point to land: preparation here is identical to preparation during training. If they differ, accuracy quietly drops and nothing warns you.",
+  13: "This is the class diagram. The User takes or uploads a Photo. The Photo is checked and prepared, then read by the RecognitionModel, which holds the trained weights, the list of dishes and the input size of 260 pixels. It produces a Result: the dish, the confidence, the top three and whether the system is certain. Each Dish carries its name, ingredients, preparation steps and notes, which is what the application shows after recognition.",
+  14: "This is the use-case diagram. The User can take or upload a photograph, view the result and confidence, view the ingredients and preparation, and view what is good about the dish. Inside the system, the photograph is validated and the dish is recognised; the recognition model is the second actor, since those two steps depend on it.",
+  15: "This is the working system. On the laptop, egusi recognised at 96 per cent confidence in 128 milliseconds. On the phone the button opens the camera directly. Below the answer it shows the next two most likely dishes, and under 50 per cent confidence it says it is not sure rather than naming a dish it does not believe. Six sample dishes are built in for demonstrating indoors.\n\nThen demonstrate live if the laptop is ready. If anything fails, carry on with these screenshots.",
+  16: "My supervisor asked what happens after detection, and this is the answer. Naming the dish is not the end of the task. Once a dish is recognised the application also shows what the dish is in a sentence, its ingredients, how it is prepared step by step, what is good about it nutritionally, and what it is usually served with. So the system identifies the meal and then tells you something useful about it.",
+  17: "Four kinds of testing. Unit testing checks each part of the interface on its own: the health check, rejection of a file that is not an image, and the prediction route; three tests, all passing. Integration testing checks the website, the interface and the model working together. Functional or black-box testing runs each use case the way a user would, without looking at the code. Performance evaluation is the model measured on the 352 test photographs. The unit and integration tests run from one command in seconds, so they can be repeated after any change.",
+  18: "On 352 photographs the model had never seen, it names the dish correctly 92.1 per cent of the time. The correct dish is in its top three answers 100 per cent of the time, which is why the application shows three. F1 averaged across the nine dishes is 0.92, precision 0.93. For context, the author of the dataset reported 81 to 83 per cent on his own model, and my first run before the clean-up reached 87.1 per cent.\n\nIf asked whether that comparison is fair: his model covered 14 dishes to my nine, and he reported validation accuracy where I report test accuracy, so I treat it as a reference point rather than a strict comparison.\n\nIf asked how exact: 324 correct out of 352, margin about plus or minus 2.8 points.",
+  19: "Three models on exactly the same data. MobileNetV2, 2.3 million parameters, 89.8 per cent. EfficientNetV2-B0, 5.9 million, 89.2 per cent. EfficientNetV2-B2, 8.8 million at 260 pixels, 92.1 per cent. I selected B2 on the validation set, not the test set, so the test numbers stay honest.\n\nEach model runs at the input size it was designed and pre-trained for: 224 pixels for the first two, 260 for B2. If asked whether that makes the comparison unfair: it compares the models as they are meant to be used, and isolating resolution alone would be a sensible extension.\n\nNote that MobileNetV2 beats B0 on test but loses on validation. A one-point difference on 352 photographs is inside the noise; only the B2 gap is a real difference.",
+  20: "Accuracy alone can hide a weak dish, so here is every dish separately. Jollof is strongest at 0.99 F1. Akara is weakest at 0.73 recall: of 22 akara photographs it found 16. Its precision is 1.00, so when it does say akara it is always right; it just misses some.\n\nPrecision is: when it says jollof, how often it is right. Recall is: of all the jollof photographs, how many it found. F1 combines the two and leans towards the worse of them, so a dish cannot look good by being cautious. I average across the nine dishes so the small dishes count as much as the large ones.",
+  21: "Twenty-eight of 352 were wrong, and they cluster. Ogbono read as okra five times, okra as ogbono three times, egusi as ogbono five times: these are the draw soups, similar in colour and texture and sometimes cooked together. The other cluster is akara read as puff puff four times, both fried dough balls. In every one of these cases the correct dish was still in the top three.\n\nHow to read it: rows are the true dish, columns are what the system said. The diagonal is correct. Reading across a row shows what a dish was mistaken for; reading down a column shows what the system over-claimed. The ogbono column has the most strays, which is why its precision is lowest at 0.845.",
+  22: "A fair challenge to any image model is whether it reads the food or the background. Grad-CAM colours the parts of the photograph that drove the answer, red being strongest. On the jollof the heat sits on the rice, on the egusi on the soup rather than the swallow beside it, on the akara on the fried balls. The model is looking at the food.",
+  23: "One engineering problem worth reporting. The trained model needs TensorFlow, about 600 MB of memory, more than a free hosting plan allows. I exported the same network to ONNX, a portable model format, and checked it on all 352 test photographs: identical answers, 324 correct either way. Memory fell from 600 MB to 149 MB, answer time from about a second to 61 milliseconds, and the file from 101 MB to 35 MB.\n\nIf asked whether conversion changed the results: no, and I verified that rather than assuming it. The outputs match to seven decimal places.",
+  24: "Six honest limitations. Nine dishes only. Edikang ikong has 90 photographs, so its score rests on 14 test photographs. The draw soups are confused about one time in ten. One dish per photograph. The photographs come from the internet rather than Nigerian kitchens, so the system has not been tested on everyday phone pictures. And a few collage images remain in the test set.\n\nIf asked how to fix the main one: photograph dishes locally, twenty to thirty per dish, and test on those.",
+  25: "To conclude: a system that recognises nine Nigerian dishes has been built and measured, correct 92.1 per cent of the time on photographs it has never seen, with the correct dish in the top three every time. The dataset behind it was cleaned, documented and published, which I consider a contribution in itself. Further work: photograph dishes locally, add the dishes I dropped, recognise several dishes in one photograph, and estimate portions and calories.",
+  26: "My references. Do not read them aloud. The links are clickable in both the PowerPoint and the PDF.",
+  27: "Thank you. I am happy to take questions. Then stop talking; silence after a presentation is normal and it is not my job to fill it.",
 };
 
 let count = 0;
@@ -85,7 +90,7 @@ function slide(title, { dark = false, notes = "" } = {}) {
 }
 
 /** Small bold label that sits above a diagram or figure, as in the reference deck. */
-function label(s, text, { x = 0.6, y = 1.25, w = 6 } = {}) {
+function label(s, text, { x = 0.7, y = 1.25, w = 6 } = {}) {
   s.addText(text.toUpperCase(), {
     x, y, w, h: 0.3, isTextBox: true, margin: 0,
     fontFace: FONT, fontSize: 14, bold: true, color: PEPPER, charSpacing: 0.4,
@@ -182,7 +187,7 @@ const head = (cells) => cells.map((text) => ({
 {
   const s = slide("Presentation outline");
   const left = ["Introduction", "Statement of problem", "Scope of the project", "Aim and objectives", "Related works", "Methodology"];
-  const right = ["The dataset", "System design", "Implementation", "Results and evaluation", "Limitations and conclusion", "References"];
+  const right = ["The dataset", "System design", "Implementation", "Testing", "Results and evaluation", "Limitations and conclusion"];
   [left, right].forEach((col, c) => {
     col.forEach((text, i) => {
       const x = 1.1 + c * 5.9;
@@ -320,7 +325,7 @@ const head = (cells) => cells.map((text) => ({
   });
 }
 
-/* ------------------------------------------------------------------ 9. methodology pipeline */
+/* ------------------------------------------------------------------ 9. methodology, one slide */
 {
   const s = slide("Methodology");
   label(s, "From raw photographs to a trained model");
@@ -335,22 +340,34 @@ const head = (cells) => cells.map((text) => ({
   steps.forEach(([title, sub], i) => {
     const x = 0.7 + i * 2.0;
     const last = i === steps.length - 1;
-    box(s, { x, y: 1.9, w: 1.72, h: 1.1, text: title, fill: last ? POT : "FFFFFF", color: last ? CREAM : INK, size: 12, bold: true });
-    s.addText(sub, { x, y: 3.05, w: 1.72, h: 0.5, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 10, color: MUTED, align: "center" });
-    if (i < steps.length - 1) arrow(s, x + 1.75, 2.45, 0.2);
+    box(s, { x, y: 1.6, w: 1.72, h: 0.95, text: title, fill: last ? POT : "FFFFFF", color: last ? CREAM : INK, size: 12, bold: true });
+    s.addText(sub, { x, y: 2.6, w: 1.72, h: 0.4, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 10, color: MUTED, align: "center" });
+    if (i < steps.length - 1) arrow(s, x + 1.75, 2.08, 0.2);
   });
-  s.addText([
-    { text: "Training: ", options: { bold: true } },
-    { text: "the dataset is split 70% training, 15% validation, 15% test. Three pre-trained networks (MobileNetV2, EfficientNetV2-B0, EfficientNetV2-B2) are fine-tuned on the training photographs; the validation set decides which one wins; the test set is used once, at the end, for the numbers reported here." },
-  ], { x: 0.7, y: 3.85, w: W - 1.4, h: 1.1, isTextBox: true, fontFace: FONT, fontSize: 16, color: INK, lineSpacingMultiple: 1.15 });
-  s.addText([
-    { text: "Evaluation: ", options: { bold: true } },
-    { text: "accuracy, precision, recall, F1-score, top-3 accuracy and a confusion matrix, plus Grad-CAM heatmaps showing which part of a photograph the model used." },
-  ], { x: 0.7, y: 5.0, w: W - 1.4, h: 1.0, isTextBox: true, fontFace: FONT, fontSize: 16, color: INK, lineSpacingMultiple: 1.15 });
-  s.addText("Five dishes started with fewer than 100 photographs and were set aside. The nine kept all started above 100.", {
-    x: 0.7, y: 3.5, w: 7.4, h: 0.3, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 13, color: MUTED,
+  s.addText("Five dishes started with fewer than 100 photographs and were set aside. Split 70% training, 15% validation, 15% test; the test photographs are used once, at the end.", {
+    x: 0.7, y: 3.0, w: 11.9, h: 0.5, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 13, color: MUTED,
   });
-  caption(s, 1, "Dataset preparation pipeline", { x: 8.3, y: 3.5, w: 4.3 });
+
+  label(s, "Training the model", { y: 3.6 });
+  box(s, { x: 0.7, y: 3.95, w: 3.2, h: 1.0, text: "EfficientNetV2-B2\npre-trained on ImageNet", fill: "FFFFFF", size: 12 });
+  arrow(s, 4.0, 4.45, 0.35);
+  box(s, { x: 4.5, y: 3.95, w: 3.4, h: 1.0, text: "Stage 1: network frozen,\nonly the new nine-dish layer learns", fill: "FFFFFF", size: 12 });
+  arrow(s, 8.0, 4.45, 0.35);
+  box(s, { x: 8.5, y: 3.95, w: 4.1, h: 1.0, text: "Stage 2: whole network unlocked\nand fine-tuned gently", fill: POT, color: CREAM, size: 12 });
+
+  const settings = [
+    ["Optimiser", "Adam, learning rate 0.001 then 0.0001"],
+    ["Loss", "Categorical cross-entropy with label smoothing"],
+    ["Augmentation", "Random flip, rotation, zoom, brightness and contrast"],
+    ["Guards", "Dropout, class weights, early stopping on the validation set"],
+    ["Evaluation", "Accuracy, precision, recall, F1-score, top-3 accuracy, confusion matrix, Grad-CAM"],
+  ];
+  settings.forEach(([k, v], i) => {
+    const y = 5.15 + i * 0.4;
+    s.addText(k, { x: 0.8, y, w: 2.3, h: 0.35, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 13, bold: true, color: PEPPER, valign: "middle" });
+    s.addText(v, { x: 3.2, y, w: 9.3, h: 0.35, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 13, color: INK, valign: "middle" });
+  });
+  caption(s, 1, "Dataset preparation and training", { x: 8.3, y: 3.55, w: 4.3 });
 }
 
 /* ------------------------------------------------------------------ 10. the dataset problem */
@@ -400,31 +417,6 @@ const head = (cells) => cells.map((text) => ({
   caption(s, 2, "Photograph counts per dish and per split");
 }
 
-/* ------------------------------------------------------------------ 12. training */
-{
-  const s = slide("Methodology (cont'd)");
-  label(s, "Training in two stages");
-  box(s, { x: 0.7, y: 1.9, w: 3.3, h: 1.5, text: "EfficientNetV2-B2\npre-trained on ImageNet\n(1.2 million images)", fill: "FFFFFF", size: 13 });
-  arrow(s, 4.1, 2.6, 0.45);
-  box(s, { x: 4.7, y: 1.9, w: 3.6, h: 1.5, text: "Stage 1\nThe network is frozen;\nonly the new final layer learns\nthe nine dishes", fill: "FFFFFF", size: 13 });
-  arrow(s, 8.4, 2.6, 0.45);
-  box(s, { x: 9.0, y: 1.9, w: 3.6, h: 1.5, text: "Stage 2\nThe whole network is unlocked\nand fine-tuned gently on\nNigerian dishes", fill: POT, color: CREAM, size: 13 });
-  const settings = [
-    ["Optimiser", "Adam, learning rate 0.001 then 0.0001"],
-    ["Loss", "Categorical cross-entropy with label smoothing"],
-    ["Augmentation", "Random flip, rotation, zoom, brightness and contrast"],
-    ["Guards", "Dropout, class weights, early stopping on the validation set"],
-    ["Answering", "Each photograph is read twice, normally and mirrored, then averaged"],
-    ["Hardware", "Free Kaggle GPU; three models trained in 21 minutes"],
-  ];
-  settings.forEach(([k, v], i) => {
-    const y = 3.85 + i * 0.45;
-    s.addText(k, { x: 0.8, y, w: 2.4, h: 0.4, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 15, bold: true, color: PEPPER, valign: "middle" });
-    s.addText(v, { x: 3.3, y, w: 9.2, h: 0.4, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 15, color: INK, valign: "middle" });
-  });
-  caption(s, 3, "Transfer learning in two stages", { y: 3.45 });
-}
-
 /* ------------------------------------------------------------------ 13. system design */
 {
   const s = slide("System design");
@@ -449,7 +441,86 @@ const head = (cells) => cells.map((text) => ({
     ["Model", "EfficientNetV2-B2 via ONNX Runtime", "Turns a photograph into nine probabilities"],
   ];
   s.addTable(parts, { x: 0.7, y: 4.1, w: W - 1.4, colW: [3.0, 3.2, 5.73], rowH: [0.4, 0.7, 0.7, 0.55], ...tableStyle, fontSize: 13 });
-  caption(s, 4, "System architecture", { y: 3.52 });
+  caption(s, 3, "System architecture", { y: 3.52 });
+}
+
+/* ------------------------------------------------------------------ class diagram */
+{
+  const s = slide("System design (cont'd)");
+  label(s, "Class diagram");
+
+  const umlBox = (x, y, w, name, attrs, methods) => {
+    const headH = 0.42, attrH = 0.26 * attrs.length + 0.16, methH = 0.26 * methods.length + 0.16;
+    s.addShape(pres.ShapeType.rect, { x, y, w, h: headH + attrH + methH, fill: { color: "FFFFFF" }, line: { color: POT, width: 1.25 } });
+    s.addShape(pres.ShapeType.line, { x, y: y + headH, w, h: 0, line: { color: POT, width: 1 } });
+    s.addShape(pres.ShapeType.line, { x, y: y + headH + attrH, w, h: 0, line: { color: POT, width: 1 } });
+    s.addText(name, { x, y, w, h: headH, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 13, bold: true, color: POT, align: "center", valign: "middle" });
+    s.addText(attrs.map((t, i) => ({ text: t, options: { breakLine: i < attrs.length - 1 } })), {
+      x: x + 0.12, y: y + headH + 0.06, w: w - 0.24, h: attrH, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 10.5, color: INK,
+    });
+    s.addText(methods.map((t, i) => ({ text: t, options: { breakLine: i < methods.length - 1 } })), {
+      x: x + 0.12, y: y + headH + attrH + 0.06, w: w - 0.24, h: methH, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 10.5, color: INK,
+    });
+  };
+
+  umlBox(0.7, 1.7, 2.7, "User", ["- sessionId: String"], ["+ takePhoto()", "+ uploadPhoto()", "+ viewDish()"]);
+  umlBox(4.2, 1.7, 3.0, "Photo", ["- file: Image", "- width, height: int", "- format: String"], ["+ isValid(): boolean", "+ prepare(): Array"]);
+  umlBox(8.0, 1.7, 3.3, "RecognitionModel", ["- weights: File", "- labels: List<Dish>", "- inputSize: int = 260"], ["+ predict(Array): Result"]);
+  umlBox(4.2, 4.3, 3.0, "Result", ["- dish: Dish", "- confidence: float", "- top3: List<Dish>", "- certain: boolean"], ["+ isCertain(): boolean"]);
+  umlBox(8.0, 4.3, 3.3, "Dish", ["- id, name: String", "- ingredients: List<String>", "- preparation: List<String>", "- goodToKnow: List<String>"], ["+ details(): DishInfo"]);
+
+  const link = (x1, y1, x2, y2, text) => {
+    s.addShape(pres.ShapeType.line, { x: x1, y: y1, w: x2 - x1, h: y2 - y1, line: { color: MUTED, width: 1.25, endArrowType: "triangle" } });
+    if (text) s.addText(text, { x: Math.min(x1, x2), y: Math.min(y1, y2) - 0.28, w: Math.abs(x2 - x1) || 1.4, h: 0.26, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 10, color: MUTED, align: "center" });
+  };
+  link(3.4, 2.5, 4.2, 2.5, "takes");
+  link(7.2, 2.5, 8.0, 2.5, "is read by");
+  link(9.6, 3.4, 9.6, 4.3, "describes");
+  link(7.2, 5.1, 8.0, 5.1, "names");
+  link(5.7, 3.4, 5.7, 4.3, "produces");
+
+  caption(s, 4, "Class diagram for the Nigerian meals recognition system");
+}
+
+/* ------------------------------------------------------------------ use case diagram */
+{
+  const s = slide("System design (cont'd)");
+  label(s, "Use-case diagram");
+
+  // the person on the left
+  const figX = 1.5, figY = 3.0;
+  s.addShape(pres.ShapeType.ellipse, { x: figX, y: figY, w: 0.5, h: 0.5, fill: { color: "FFFFFF" }, line: { color: POT, width: 1.5 } });
+  s.addShape(pres.ShapeType.line, { x: figX + 0.25, y: figY + 0.5, w: 0, h: 0.8, line: { color: POT, width: 1.5 } });
+  s.addShape(pres.ShapeType.line, { x: figX - 0.15, y: figY + 0.75, w: 0.8, h: 0, line: { color: POT, width: 1.5 } });
+  s.addShape(pres.ShapeType.line, { x: figX + 0.25, y: figY + 1.3, w: -0.35, h: 0.6, line: { color: POT, width: 1.5 } });
+  s.addShape(pres.ShapeType.line, { x: figX + 0.25, y: figY + 1.3, w: 0.35, h: 0.6, line: { color: POT, width: 1.5 } });
+  s.addText("User", { x: figX - 0.5, y: figY + 2.0, w: 1.5, h: 0.3, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 14, bold: true, color: INK, align: "center" });
+
+  // the system boundary
+  s.addShape(pres.ShapeType.rect, { x: 4.0, y: 1.6, w: 5.6, h: 5.0, fill: { color: "FFFFFF" }, line: { color: POT, width: 1.25 } });
+  s.addText("Nigerian Meals Recognition System", { x: 4.0, y: 1.75, w: 5.6, h: 0.3, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 12, bold: true, color: POT, align: "center" });
+
+  const cases = ["Take or upload a photograph", "Validate the photograph", "Recognise the dish", "View the result and confidence", "View ingredients and preparation", "View what is good about the dish"];
+  cases.forEach((text, i) => {
+    const y = 2.3 + i * 0.68;
+    s.addShape(pres.ShapeType.ellipse, { x: 4.35, y, w: 4.9, h: 0.56, fill: { color: "EFE8D8" }, line: { color: RULE, width: 1 } });
+    s.addText(text, { x: 4.35, y, w: 4.9, h: 0.56, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 12, color: INK, align: "center", valign: "middle" });
+    if (i === 0 || i === 3 || i === 4 || i === 5) {
+      s.addShape(pres.ShapeType.line, { x: 2.1, y: figY + 0.75, w: 2.25, h: y + 0.28 - (figY + 0.75), line: { color: MUTED, width: 1 } });
+    }
+  });
+
+  // the model, on the right
+  s.addShape(pres.ShapeType.ellipse, { x: 10.5, y: 3.4, w: 0.5, h: 0.5, fill: { color: "FFFFFF" }, line: { color: POT, width: 1.5 } });
+  s.addShape(pres.ShapeType.line, { x: 10.75, y: 3.9, w: 0, h: 0.8, line: { color: POT, width: 1.5 } });
+  s.addShape(pres.ShapeType.line, { x: 10.35, y: 4.15, w: 0.8, h: 0, line: { color: POT, width: 1.5 } });
+  s.addShape(pres.ShapeType.line, { x: 10.75, y: 4.7, w: -0.35, h: 0.6, line: { color: POT, width: 1.5 } });
+  s.addShape(pres.ShapeType.line, { x: 10.75, y: 4.7, w: 0.35, h: 0.6, line: { color: POT, width: 1.5 } });
+  s.addText("Recognition model", { x: 9.9, y: 5.4, w: 2.2, h: 0.3, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 14, bold: true, color: INK, align: "center" });
+  s.addShape(pres.ShapeType.line, { x: 9.25, y: 3.26, w: 1.25, h: 0.89, line: { color: MUTED, width: 1 } });   // validate
+  s.addShape(pres.ShapeType.line, { x: 9.25, y: 3.94, w: 1.25, h: 0.21, line: { color: MUTED, width: 1 } });   // recognise
+
+  caption(s, 5, "Use-case diagram for the Nigerian meals recognition system");
 }
 
 /* ------------------------------------------------------------------ 14. implementation */
@@ -466,7 +537,41 @@ const head = (cells) => cells.map((text) => ({
     { text: "Where it runs", options: { bold: true, breakLine: true, paraSpaceAfter: 10 } },
     { text: "Any phone or laptop browser. The answer takes under a second." },
   ], { x: 8.5, y: 1.6, w: 4.1, h: 4.7, isTextBox: true, fontFace: FONT, fontSize: 14, color: INK, lineSpacingMultiple: 1.15 });
-  caption(s, 5, "The web application on a laptop and on a phone", { w: 8, y: H - 0.75 });
+  caption(s, 6, "The web application on a laptop and on a phone", { w: 8, y: H - 0.75 });
+}
+
+/* ------------------------------------------------------------------ after recognition */
+{
+  const s = slide("System implementation (cont'd)");
+  label(s, "After the dish is recognised");
+  s.addImage({ path: asset("detail-ingredients.png"), x: 0.7, y: 1.6, w: 5.0, h: 4.6, sizing: { type: "contain", w: 5.0, h: 4.6 } });
+  s.addImage({ path: asset("detail-method.png"), x: 6.0, y: 1.6, w: 5.0, h: 4.6, sizing: { type: "contain", w: 5.0, h: 4.6 } });
+  s.addText([
+    { text: "Naming the dish is not the end of the task. Once the system recognises a dish it also shows:", options: { breakLine: true, paraSpaceAfter: 12 } },
+    { text: "what the dish is, in a sentence", options: { bullet: { code: "2022" }, breakLine: true, paraSpaceAfter: 8 } },
+    { text: "its ingredients", options: { bullet: { code: "2022" }, breakLine: true, paraSpaceAfter: 8 } },
+    { text: "how it is prepared, step by step", options: { bullet: { code: "2022" }, breakLine: true, paraSpaceAfter: 8 } },
+    { text: "what is good about it nutritionally", options: { bullet: { code: "2022" }, breakLine: true, paraSpaceAfter: 8 } },
+    { text: "what it is usually served with", options: { bullet: { code: "2022" } } },
+  ], { x: 11.2, y: 1.6, w: 1.5, h: 4.6, isTextBox: true, fontFace: FONT, fontSize: 11, color: INK, lineSpacingMultiple: 1.1 });
+  caption(s, 7, "Ingredients and preparation shown after recognition", { w: 10 });
+}
+
+/* ------------------------------------------------------------------ testing */
+{
+  const s = slide("Testing");
+  label(s, "How the system was tested");
+  const rows = [
+    head(["Type of testing", "What was tested", "Result"]),
+    ["Unit testing", "Each part of the interface on its own: the health check, rejection of a file that is not an image, and the prediction route.", "3 of 3 pass"],
+    ["Integration testing", "The website, the interface and the model working together: a photograph sent from the browser returns a named dish.", "Pass"],
+    ["Functional (black-box) testing", "Each use case run as a user would: take a photograph, upload a photograph, read the result, open ingredients and preparation.", "Pass"],
+    ["Performance evaluation", "The model measured on 352 test photographs with accuracy, precision, recall, F1-score, top-3 accuracy and a confusion matrix.", "92.1% accuracy"],
+  ];
+  s.addTable(rows, { x: 0.7, y: 1.6, w: W - 1.4, colW: [2.9, 7.0, 2.03], rowH: [0.4, 1.0, 0.9, 1.0, 0.9], ...tableStyle, fontSize: 13 });
+  s.addText("Unit and integration tests run from one command and complete in seconds, so they can be repeated after any change.", {
+    x: 0.7, y: 6.1, w: W - 1.4, h: 0.4, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 14, color: MUTED,
+  });
 }
 
 /* ------------------------------------------------------------------ 15. results headline */
@@ -512,7 +617,7 @@ const head = (cells) => cells.map((text) => ({
   s.addText("EfficientNetV2-B2 was selected on the validation set, so the test set stayed untouched until the end. Its margin on 352 photographs is about ±2.8 points.", {
     x: 0.7, y: 5.55, w: W - 1.4, h: 0.6, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 15, color: INK,
   });
-  caption(s, 6, "Comparison of the three models");
+  caption(s, 8, "Comparison of the three models");
 }
 
 /* ------------------------------------------------------------------ 17. per-dish */
@@ -537,7 +642,7 @@ const head = (cells) => cells.map((text) => ({
     { text: "F1-score", options: { bold: true, breakLine: true } },
     { text: "The two balanced into one number, so a dish cannot look good by being cautious." },
   ], { x: 8.9, y: 1.7, w: 3.7, h: 4.0, isTextBox: true, fontFace: FONT, fontSize: 14, color: INK, lineSpacingMultiple: 1.2 });
-  caption(s, 7, "Precision, recall and F1-score for each dish");
+  caption(s, 9, "Precision, recall and F1-score for each dish");
 }
 
 /* ------------------------------------------------------------------ 18. confusion matrix */
@@ -554,7 +659,7 @@ const head = (cells) => cells.map((text) => ({
     { text: "Akara read as puff puff (4). Both are fried dough balls of similar colour and shape.", options: { breakLine: true, paraSpaceAfter: 14 } },
     { text: "These are the same confusions a person makes from a photograph alone, and the correct dish still appears in the top three answers every time." },
   ], { x: 6.5, y: 1.6, w: 6.1, h: 4.8, isTextBox: true, fontFace: FONT, fontSize: 15, color: INK, lineSpacingMultiple: 1.2 });
-  caption(s, 8, "Confusion matrix on the test set", { w: 5.6 });
+  caption(s, 10, "Confusion matrix on the test set", { w: 5.6 });
 }
 
 /* ------------------------------------------------------------------ 19. grad-cam */
@@ -566,7 +671,7 @@ const head = (cells) => cells.map((text) => ({
   });
   s.addShape(pres.ShapeType.roundRect, { x: 1.5, y: 2.6, w: 10.3, h: 3.8, rectRadius: 0.06, fill: { color: "FFFFFF" }, line: { color: RULE, width: 1 } });
   s.addImage({ path: asset("gradcam-strip.png"), x: 1.65, y: 2.7, w: 10.0, h: 3.6, sizing: { type: "contain", w: 10.0, h: 3.6 } });
-  caption(s, 9, "Grad-CAM heatmaps: each photograph above the area the model used", { x: 1.5, w: 9 });
+  caption(s, 11, "Grad-CAM heatmaps: each photograph above the area the model used", { x: 1.5, w: 9 });
 }
 
 /* ------------------------------------------------------------------ 20. deployment */
@@ -593,7 +698,7 @@ const head = (cells) => cells.map((text) => ({
   box(s, { x: 8.7, y: 4.2, w: 3.9, h: 0.8, text: "Interface (FastAPI)", fill: "FFFFFF", size: 14, bold: true });
   arrow(s, 10.65, 5.05, 0, 0.5);
   box(s, { x: 8.7, y: 5.6, w: 3.9, h: 0.8, text: "Model (35 MB, ONNX)", fill: POT, color: CREAM, size: 14, bold: true });
-  caption(s, 10, "Serving arrangement", { x: 8.7, w: 3.9 });
+  caption(s, 12, "Serving arrangement", { x: 8.7, w: 3.9 });
 }
 
 /* ------------------------------------------------------------------ 21. limitations */
@@ -672,7 +777,7 @@ const head = (cells) => cells.map((text) => ({
     { text: "Nigeria Food AI Dataset on Kaggle", options: { hyperlink: { url: "https://www.kaggle.com/datasets/elinteerie/nigeria-food-ai-dataset", tooltip: "Open the dataset" }, color: PALM, underline: true } },
   ], { x: 6.4, y: 5.6, w: 6.2, h: 0.4, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 14 });
   count += 1;
-  s.addNotes(NOTES[24]);
+  s.addNotes(NOTES[27]);
 }
 
 const out = path.join(here, "Nigerian-Meals-Image-Recognition-Defense.pptx");
